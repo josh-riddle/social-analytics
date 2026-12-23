@@ -1,47 +1,71 @@
 name: Build CSV Manifest
+
 on:
-push:
-paths:
-- 'data//*.csv'
-workflow_dispatch:
+  push:
+    paths:
+      - 'data/**/*.csv'
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-manifest:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v4
-- name: Generate data/manifest.json
-run: |
-node -e '
-const fs = require("fs");
-const path = require("path");
-const manifest = { generatedAt: new Date().toISOString(), locations: {} };
-function walk(dir) {
-if (!fs.existsSync(dir)) return;
-for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-const full = path.join(dir, entry.name);
-if (entry.isDirectory()) walk(full);
-else if (entry.name.toLowerCase().endsWith(".csv")) {
-const parts = full.split(path.sep);
-const loc = (parts.length > 2 ? parts[1] : "waco").toLowerCase().replace(/-/g, "_");
-manifest.locations[loc] = manifest.locations[loc] || [];
-manifest.locations[loc].push(full.replace(/\/g, "/"));
-}
-}
-}
-walk("data");
-for (const loc of Object.keys(manifest.locations)) {
-manifest.locations[loc].sort();
-}
-fs.writeFileSync("data/manifest.json", JSON.stringify(manifest, null, 2));
-'
-- name: Commit updated manifest
-run: |
-git config user.name "github-actions[bot]"
-git config user.email "github-actions[bot]@users.noreply.github.com"
-git add data/manifest.json
-git diff --staged --quiet || git commit -m "chore: index new historical CSVs"
-git push
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate data/manifest.json
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const KNOWN_LOCATIONS = new Set([
+            'corporate', 'waco', 'abilene', 'amarillo', 'burleson',
+            'clovis', 'frisco', 'lubbock', 'midland', 'odessa', 'san-angelo'
+          ]);
+
+          const manifest = {
+            generatedAt: new Date().toISOString(),
+            files: [],
+            locations: {}
+          };
+
+          function walk(dir) {
+            if (!fs.existsSync(dir)) return;
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                walk(full);
+              } else if (entry.name.toLowerCase().endsWith('.csv')) {
+                const rel = full.split(path.sep).join('/');
+                manifest.files.push(rel);
+                const parts = rel.split('/');
+                const folderSlug = (parts[1] || '').toLowerCase();
+                const loc = KNOWN_LOCATIONS.has(folderSlug) ? folderSlug : 'auto';
+                if (!manifest.locations[loc]) manifest.locations[loc] = [];
+                manifest.locations[loc].push(rel);
+              }
+            }
+          }
+
+          walk('data');
+          manifest.files.sort();
+          for (const key of Object.keys(manifest.locations)) {
+            manifest.locations[key].sort();
+          }
+
+          fs.mkdirSync('data', { recursive: true });
+          fs.writeFileSync('data/manifest.json', JSON.stringify(manifest, null, 2) + '\n');
+          console.log('Indexed ' + manifest.files.length + ' CSV files.');
+          EOF
+
+      - name: Commit updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json
+          git diff --staged --quiet || git commit -m "chore: index new historical CSVs"
+          git push
