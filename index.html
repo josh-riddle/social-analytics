@@ -87,6 +87,29 @@
       color: var(--text-main);
     }
 
+    .accordion-trigger-chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 160ms ease;
+    }
+
+    .accordion-trigger-chip:hover {
+      border-color: var(--brand-border);
+      background-color: #FFFFFF;
+    }
+
     /* Smooth Location Switcher Sheet Transitions */
     #locationModalBackdrop {
       transition: opacity 190ms ease;
@@ -95,7 +118,6 @@
       transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1), opacity 190ms ease;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -112,7 +134,7 @@
 <body class="pb-28 md:pb-12">
 
   <!-- =====================================================================
-       STICKY APP HEADER (NO STATUS PILL — ONLY LOCATION & DATE SUBTITLE)
+       STICKY HEADER (LOCATION AVATAR, STORE NAME & DATE SUBTITLE — NO PILL)
        ===================================================================== -->
   <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4]">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
@@ -127,9 +149,7 @@
           id="headerAvatarWrap"
           class="w-11 h-11 rounded-2xl shrink-0 overflow-hidden flex items-center justify-center shadow-sm border border-black/10 relative"
           style="background-color: var(--brand);"
-        >
-          <!-- Dynamic image or clean SVG monogram rendered via JS -->
-        </div>
+        ></div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 id="headerStoreName" class="text-[15px] sm:text-base font-extrabold tracking-tight text-[#1C1917] truncate">
@@ -153,7 +173,7 @@
         <button type="button" data-tab="matrix" class="nav-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer">Matrix</button>
       </nav>
 
-      <!-- Header Actions: Import CSVs -->
+      <!-- Header Action: Import CSVs -->
       <div class="flex items-center gap-2 shrink-0">
         <button
           id="openImportModalBtn"
@@ -176,14 +196,14 @@
 
     <!-- Top Control Strip: Historical Window Comparison Selector -->
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 bg-white p-1 rounded-full border border-[#E7E5E4] shadow-xs" role="group" aria-label="Historical Date Window">
-        <button type="button" data-window="30" class="window-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Latest 30D</button>
-        <button type="button" data-window="14" class="window-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Last 14D</button>
-        <button type="button" data-window="all" class="window-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">All History</button>
+      <div class="flex items-center gap-1 bg-white p-1 rounded-full border border-[#E7E5E4] shadow-xs" role="group" aria-label="Historical Date Window">
+        <button type="button" data-window="30" class="window-chip px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Latest 30D</button>
+        <button type="button" data-window="14" class="window-chip px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Last 14D</button>
+        <button type="button" data-window="all" class="window-chip px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">All History</button>
       </div>
 
       <div id="comparisonSummaryHint" class="text-[11px] font-medium text-[#78716C]">
-        Comparing against prior period when available
+        Syncing Meta CSV exports…
       </div>
     </div>
 
@@ -197,7 +217,7 @@
       <div class="max-w-md mx-auto space-y-1.5">
         <h2 id="emptyStateTitle" class="text-base sm:text-lg font-extrabold text-[#1C1917]">No CSV Data Loaded for This Location Yet</h2>
         <p id="emptyStateDesc" class="text-xs sm:text-sm text-[#57534E] leading-relaxed">
-          Push Meta Business Suite CSVs into <code class="px-1.5 py-0.5 rounded bg-[#F4F1EC] text-[#1C1917] font-mono text-[11px]">data/&lt;store&gt;/YYYY-MM-DD/</code> or tap below to import CSV files directly in your browser.
+          Push Meta Business Suite CSVs into <code class="px-1.5 py-0.5 rounded bg-[#F4F1EC] text-[#1C1917] font-mono text-[11px]">data/&lt;store&gt;/YYYY-MM-DD/</code> (and run the <strong>Build CSV Manifest</strong> Action) or tap below to import CSV files directly in your browser.
         </p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -218,8 +238,8 @@
          TAB 1: OVERVIEW
          =================================================================== -->
     <section id="tab-overview" class="tab-panel space-y-4">
-      <!-- 4 KPI Cards with Period-over-Period Deltas -->
-      <div id="overviewKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <!-- 6-KPI Grid (Daily FB + Cross-Platform Reach & Engagement) -->
+      <div id="overviewKpiGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3"></div>
 
       <!-- Network Leaderboard (Only visible when Corporate / All Locations is selected) -->
       <div id="networkLeaderboardCard" class="hidden card-surface p-4 sm:p-5 space-y-3.5">
@@ -238,7 +258,7 @@
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Daily Facebook Trajectory</h2>
-            <p class="text-xs text-[#78716C]">Tap or hover any bar to inspect daily telemetry</p>
+            <p class="text-xs text-[#78716C]">Tap any bar to inspect daily Views, Viewers, Interactions, Clicks &amp; Engagers</p>
           </div>
           <button
             type="button"
@@ -253,14 +273,14 @@
           </button>
         </div>
 
-        <!-- Metric Selector Chips -->
+        <!-- Low-Profile Metric Selector Chips -->
         <div id="dailyMetricChips" class="flex flex-wrap gap-1.5" role="group" aria-label="Daily Chart Metric">
-          <button type="button" data-metric="views" class="daily-metric-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Views</button>
-          <button type="button" data-metric="viewers" class="daily-metric-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Viewers</button>
-          <button type="button" data-metric="interactions" class="daily-metric-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Interactions</button>
-          <button type="button" data-metric="clicks" class="daily-metric-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Link Clicks</button>
-          <button type="button" data-metric="visitsFollows" class="daily-metric-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Visits &amp; Follows</button>
-          <button type="button" data-metric="uniqueEngagers" class="daily-metric-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Unique Engagers</button>
+          <button type="button" data-metric="views" class="daily-metric-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Views</button>
+          <button type="button" data-metric="viewers" class="daily-metric-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Viewers</button>
+          <button type="button" data-metric="interactions" class="daily-metric-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Interactions</button>
+          <button type="button" data-metric="clicks" class="daily-metric-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Link Clicks</button>
+          <button type="button" data-metric="visitsFollows" class="daily-metric-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Visits &amp; Follows</button>
+          <button type="button" data-metric="uniqueEngagers" class="daily-metric-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Unique Engagers</button>
         </div>
 
         <!-- Selected Day Telemetry Readout -->
@@ -281,7 +301,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Facebook Page Health &amp; Audience Quality</h2>
-            <p class="text-xs text-[#78716C]">Unique engaged users and negative feedback signals</p>
+            <p class="text-xs text-[#78716C]">Unique engaged users and negative feedback audit</p>
           </div>
           <span id="pageHealthStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
             0 Negative Signals
@@ -316,35 +336,15 @@
          TAB 2: CONTENT (UNIFIED CROSS-PLATFORM IG + FB STUDIO)
          =================================================================== -->
     <section id="tab-content" class="tab-panel hidden space-y-4">
-      <!-- Cross-Platform Summary Strip -->
-      <div id="contentSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <!-- Instagram Surface Summary (Feed/Reels vs Stories) -->
+      <div id="contentSummaryStrip" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
-      <!-- Collapsible Format & Publishing Window Insights Card -->
-      <div class="card-surface overflow-hidden">
-        <button
-          type="button"
-          data-accordion-toggle="formatInsightsBody"
-          class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF8F5] transition-colors cursor-pointer"
-        >
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Format &amp; Publishing Window Insights</h2>
-            <p class="text-xs text-[#78716C]">Performance comparison across Reels, Images, Carousels, Stories &amp; Videos</p>
-          </div>
-          <svg id="chevron-formatInsightsBody" class="w-5 h-5 text-[#78716C] shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        <div id="formatInsightsBody" class="hidden px-4 sm:px-5 pb-4 pt-1 border-t border-[#F4F1EC]">
-          <div id="formatInsightsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2"></div>
-        </div>
-      </div>
-
-      <!-- Unified Cross-Platform Content Log Card -->
+      <!-- Unified Cross-Platform Content Log Card (Top-3 Collapsible) -->
       <div class="card-surface p-4 sm:p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Unified Cross-Platform Content Log</h2>
-            <p class="text-xs text-[#78716C]">Instagram posts, reels, stories &amp; Facebook videos ranked by reach/views</p>
+            <p class="text-xs text-[#78716C]">Instagram posts &amp; reels alongside Facebook videos and posts</p>
           </div>
           <button
             type="button"
@@ -355,13 +355,12 @@
           </button>
         </div>
 
-        <!-- Compact Platform Filter Chips -->
+        <!-- Compact Low-Profile Platform Filter Chips -->
         <div id="contentFilterChips" class="flex flex-wrap gap-1.5" role="group" aria-label="Content Platform Filter">
-          <button type="button" data-cfilter="all" class="content-filter-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">All</button>
-          <button type="button" data-cfilter="instagram" class="content-filter-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Instagram</button>
-          <button type="button" data-cfilter="facebook" class="content-filter-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">Facebook</button>
-          <button type="button" data-cfilter="reels" class="content-filter-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">IG Reels</button>
-          <button type="button" data-cfilter="stories" class="content-filter-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer">IG Stories</button>
+          <button type="button" data-cfilter="all" class="content-filter-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">All</button>
+          <button type="button" data-cfilter="instagram" class="content-filter-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Instagram</button>
+          <button type="button" data-cfilter="facebook" class="content-filter-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Facebook</button>
+          <button type="button" data-cfilter="reels" class="content-filter-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer">Reels</button>
         </div>
 
         <!-- Top-3 Collapsible Feed List -->
@@ -372,27 +371,70 @@
           <button
             id="toggleContentExpandBtn"
             type="button"
-            class="w-full py-2.5 rounded-xl bg-[#F4F1EC] hover:bg-[#E7E5E4] text-xs font-bold text-[#1C1917] transition-colors cursor-pointer"
+            class="w-full py-2 rounded-xl brand-soft-bg brand-text border brand-border text-xs font-bold transition-colors cursor-pointer"
           >
             Show all items ▾
           </button>
         </div>
       </div>
+
+      <!-- Collapsible Instagram Stories Log Card -->
+      <div class="card-surface overflow-hidden">
+        <button
+          type="button"
+          data-accordion-toggle="storiesLogBody"
+          class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Instagram Stories Log</h2>
+              <span id="storiesCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">0 Stories</span>
+            </div>
+            <p class="text-xs text-[#78716C]">24-hour story views, reach, replies, navigation taps &amp; profile visits</p>
+          </div>
+          <svg id="chevron-storiesLogBody" class="w-5 h-5 text-[#78716C] shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="storiesLogBody" class="hidden px-4 sm:px-5 pb-4 pt-1 border-t border-[#F4F1EC]">
+          <div id="igStoriesList" class="divide-y divide-[#F4F1EC]"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Format & Publishing Window Insights Card -->
+      <div class="card-surface overflow-hidden">
+        <button
+          type="button"
+          data-accordion-toggle="formatInsightsBody"
+          class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+        >
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Format &amp; Publishing Window Insights</h2>
+            <p class="text-xs text-[#78716C]">Average plays/views by format and time-of-day posting window</p>
+          </div>
+          <svg id="chevron-formatInsightsBody" class="w-5 h-5 text-[#78716C] shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="formatInsightsBody" class="hidden px-4 sm:px-5 pb-4 pt-2 border-t border-[#F4F1EC] space-y-3">
+          <div id="formatInsightsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================================================================
-         TAB 3: VIDEO (FB VIDEO TELEMETRY + IG REELS CROSS-REFERENCE)
+         TAB 3: VIDEO (CROSS-PLATFORM FB VIDEO + IG REELS TELEMETRY)
          =================================================================== -->
     <section id="tab-video" class="tab-panel hidden space-y-4">
-      <!-- Cross-Platform Video Summary Strip -->
-      <div id="videoSummaryStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <!-- Cross-Platform Video Summary Strip (FB Videos + IG Reels) -->
+      <div id="videoSummaryStrip" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
-      <!-- Watch-Time Sources Card -->
+      <!-- Watch-Time Sources Card (Top-3 Collapsible) -->
       <div class="card-surface p-4 sm:p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Facebook Video Watch-Time Sources</h2>
-            <p class="text-xs text-[#78716C]">Recommendations vs. Followers vs. Shares watch-time distribution</p>
+            <p class="text-xs text-[#78716C]">Recommendations vs. Followers vs. Shares watch-time &amp; 1-minute views</p>
           </div>
           <div class="flex items-center gap-3 text-[11px] font-semibold text-[#57534E]">
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full brand-bg"></span>Recs</span>
@@ -401,43 +443,45 @@
           </div>
         </div>
         <div id="watchTimeSourcesList" class="space-y-3.5"></div>
-      </div>
-
-      <!-- Collapsible 41-Point Video Retention Drop-Off Curve Card -->
-      <div class="card-surface overflow-hidden">
-        <button
-          type="button"
-          data-accordion-toggle="retentionCurveBody"
-          class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF8F5] transition-colors cursor-pointer"
-        >
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">41-Point Video Retention Drop-Off Curve</h2>
-            <p class="text-xs text-[#78716C]">3-second hook hold, 50% midpoint, and full completion telemetry</p>
-          </div>
-          <svg id="chevron-retentionCurveBody" class="w-5 h-5 text-[#78716C] shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-
-        <div id="retentionCurveBody" class="px-4 sm:px-5 pb-5 pt-2 border-t border-[#F4F1EC] space-y-3.5">
-          <!-- Compact Single-Line Video Selector -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <label for="retentionVideoSelect" class="text-xs font-bold text-[#57534E] shrink-0">Inspect Video Asset:</label>
-            <select
-              id="retentionVideoSelect"
-              class="w-full sm:max-w-md px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E7E5E4] text-xs font-bold text-[#1C1917] brand-ring cursor-pointer"
-            ></select>
-          </div>
-
-          <!-- 3 Benchmark Pills -->
-          <div id="retentionBenchmarksGrid" class="grid grid-cols-3 gap-2.5"></div>
-
-          <!-- 41-Point Retention SVG Curve -->
-          <div id="retentionCurveChartContainer" class="w-full"></div>
+        <div id="watchTimeExpandWrap" class="hidden pt-1">
+          <button
+            id="toggleWatchTimeExpandBtn"
+            type="button"
+            class="w-full py-2 rounded-xl brand-soft-bg brand-text border brand-border text-xs font-bold transition-colors cursor-pointer"
+          >
+            Show all videos ▾
+          </button>
         </div>
       </div>
 
-      <!-- Collapsible Viewer Demographics & Country Reach Card -->
+      <!-- Interactive 41-Point Video Retention Drop-Off Curve Card (Single-Line Accordion Chip) -->
+      <div class="card-surface p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">41-Point Video Retention Drop-Off Curve</h2>
+            <p class="text-xs text-[#78716C]">Playback retention from 0% to 100% runtime (3s hook, midpoint &amp; completion)</p>
+          </div>
+          <button
+            type="button"
+            data-export-chart="retentionCurveSvg"
+            data-export-name="tarpley-video-retention"
+            class="export-chart-btn px-3 py-1.5 rounded-xl bg-[#F4F1EC] hover:bg-[#E7E5E4] text-xs font-bold text-[#1C1917] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <span>Export Curve</span>
+          </button>
+        </div>
+
+        <!-- Single-Line Accordion Selector Chip -->
+        <div id="retentionAccordionWrap" class="space-y-1.5"></div>
+
+        <!-- 3 Benchmark Pills -->
+        <div id="retentionBenchmarksGrid" class="grid grid-cols-3 gap-2.5"></div>
+
+        <!-- 41-Point Retention SVG Curve -->
+        <div id="retentionCurveChartContainer" class="w-full"></div>
+      </div>
+
+      <!-- Collapsible Viewer Demographics & Country Reach Card (Single-Line Scope Accordion Chip) -->
       <div class="card-surface overflow-hidden">
         <button
           type="button"
@@ -448,19 +492,13 @@
             <h2 class="text-sm sm:text-base font-extrabold text-[#1C1917]">Viewer Demographics &amp; Country Reach</h2>
             <p class="text-xs text-[#78716C]">Age/gender distribution and geographic 3-second view breakdown</p>
           </div>
-          <svg id="chevron-demoGeoBody" class="w-5 h-5 text-[#78716C] shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg id="chevron-demoGeoBody" class="w-5 h-5 text-[#78716C] shrink-0 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
-        <div id="demoGeoBody" class="hidden px-4 sm:px-5 pb-5 pt-2 border-t border-[#F4F1EC] space-y-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <label for="demoScopeSelect" class="text-xs font-bold text-[#57534E] shrink-0">Audience Scope:</label>
-            <select
-              id="demoScopeSelect"
-              class="w-full sm:max-w-md px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E7E5E4] text-xs font-bold text-[#1C1917] brand-ring cursor-pointer"
-            ></select>
-          </div>
+        <div id="demoGeoBody" class="px-4 sm:px-5 pb-5 pt-2 border-t border-[#F4F1EC] space-y-3.5">
+          <div id="demoScopeAccordionWrap" class="space-y-1.5"></div>
           <div id="demoGeoContentGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
       </div>
@@ -489,10 +527,8 @@
         <!-- SVG 2x2 Scatter Plot -->
         <div id="matrixChartContainer" class="w-full"></div>
 
-        <!-- Selected Post Inspector Card -->
-        <div id="matrixInspectorCard" class="rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4] p-3.5 space-y-2">
-          <div class="text-xs font-bold text-[#78716C]">Tap any data point in the scatter plot above to inspect post metrics.</div>
-        </div>
+        <!-- Selected Post Inspector Card (Dismissible) -->
+        <div id="matrixInspectorCard" class="hidden rounded-2xl bg-[#FAF8F5] border-2 p-3.5 space-y-2" style="border-color: var(--brand);"></div>
       </div>
     </section>
   </main>
@@ -569,7 +605,7 @@
       <div class="px-5 py-4 border-b border-[#E7E5E4] flex items-center justify-between">
         <div>
           <h2 id="importModalTitle" class="text-base font-extrabold text-[#1C1917]">Import Meta Business Suite CSVs</h2>
-          <p class="text-xs text-[#78716C]">Non-destructive merge — updates metrics without wiping history</p>
+          <p class="text-xs text-[#78716C]">Auto-decodes UTF-16LE &amp; UTF-8 • Merges non-destructively</p>
         </div>
         <button id="closeImportModalBtn" type="button" class="w-9 h-9 rounded-full bg-[#F4F1EC] hover:bg-[#E7E5E4] flex items-center justify-center text-[#57534E] cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -580,7 +616,7 @@
 
       <div class="p-5 space-y-4">
         <div class="space-y-1.5">
-          <label for="importTargetStoreSelect" class="block text-xs font-bold text-[#1C1917]">Target Store Location</label>
+          <label for="importTargetStoreSelect" class="block text-xs font-bold text-[#1C1917]">Fallback Store Location (used when CSV has no Page Name column)</label>
           <select id="importTargetStoreSelect" class="w-full px-3 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E7E5E4] text-xs font-bold text-[#1C1917] brand-ring"></select>
         </div>
 
@@ -592,7 +628,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
           </svg>
           <span class="block text-xs font-extrabold text-[#1C1917]">Tap to select one or more Meta CSV files</span>
-          <span class="block text-[11px] text-[#78716C] mt-1">Supports Daily Trends, Page Health, IG Posts/Reels, IG Stories &amp; FB Videos</span>
+          <span class="block text-[11px] text-[#78716C] mt-1">Supports UTF-16LE Daily Trends, Page Health, IG Posts/Reels, IG Stories, FB Videos &amp; FB Posts</span>
           <input id="csvFileInput" type="file" accept=".csv,text/csv" multiple class="hidden" />
         </label>
 
@@ -619,7 +655,7 @@
   </div>
 
   <!-- =====================================================================
-       APPLICATION SCRIPT (11 LOCATIONS, PERIMETER SAMPLING, NON-DESTRUCTIVE CSV ENGINE)
+       APPLICATION SCRIPT (11 LOCATIONS, UTF-16LE DECODER, STORE AUTO-DETECTION)
        ===================================================================== -->
   <script>
     // =========================================================================
@@ -630,13 +666,14 @@
         id: "corporate",
         name: "Tarpley Music — All Locations (Corporate)",
         shortName: "All Locations",
+        aliases: ["corporate", "all locations", "tarpley music corporate"],
         fallbackHex: "#0F4C5C",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Corporate_Icon.jpg",
+          "./Location Icons/Corporate.png",
           "./Location Icons/Corporate_Icon.png",
-          "./Location Icons/Corporate_Icon",
-          "./icons/Corporate_Icon.jpg",
+          "./Location Icons/Corporate_Icon.jpg",
+          "./icons/Corporate.png",
           "./icons/Corporate_Icon.png",
           "./icons/corporate.png"
         ]
@@ -645,12 +682,15 @@
         id: "waco",
         name: "Tarpley Music — Waco",
         shortName: "Waco",
+        aliases: ["waco", "tarpley music waco", "tarpley music - waco", "tarpleymusicwaco"],
         fallbackHex: "#0B1942",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Waco_Icon.jpg",
+          "./Location Icons/Waco.png",
           "./Location Icons/Waco_Icon.png",
-          "./icons/Waco_Icon.jpg",
+          "./Location Icons/Waco_Icon.jpg",
+          "./icons/Waco.png",
+          "./icons/Waco_Icon.png",
           "./icons/waco.png"
         ]
       },
@@ -658,12 +698,15 @@
         id: "abilene",
         name: "Tarpley Music — Abilene",
         shortName: "Abilene",
+        aliases: ["abilene", "tarpley music abilene", "tarpley music - abilene", "tarpleymusicabilene"],
         fallbackHex: "#5B8FB9",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Abilene_Icon.jpg",
+          "./Location Icons/Abilene.png",
           "./Location Icons/Abilene_Icon.png",
-          "./icons/Abilene_Icon.jpg",
+          "./Location Icons/Abilene_Icon.jpg",
+          "./icons/Abilene.png",
+          "./icons/Abilene_Icon.png",
           "./icons/abilene.png"
         ]
       },
@@ -671,12 +714,15 @@
         id: "amarillo",
         name: "Tarpley Music — Amarillo",
         shortName: "Amarillo",
+        aliases: ["amarillo", "tarpley music amarillo", "tarpley music - amarillo", "tarpleymusicamarillo"],
         fallbackHex: "#E5B567",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Amarillo_Icon.jpg",
+          "./Location Icons/Amarillo.png",
           "./Location Icons/Amarillo_Icon.png",
-          "./icons/Amarillo_Icon.jpg",
+          "./Location Icons/Amarillo_Icon.jpg",
+          "./icons/Amarillo.png",
+          "./icons/Amarillo_Icon.png",
           "./icons/amarillo.png"
         ]
       },
@@ -684,12 +730,15 @@
         id: "burleson",
         name: "Tarpley Music — Burleson",
         shortName: "Burleson",
+        aliases: ["burleson", "tarpley music burleson", "tarpley music - burleson", "tarpleymusicburleson"],
         fallbackHex: "#6E3B3E",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Burleson_Icon.jpg",
+          "./Location Icons/Burleson.png",
           "./Location Icons/Burleson_Icon.png",
-          "./icons/Burleson_Icon.jpg",
+          "./Location Icons/Burleson_Icon.jpg",
+          "./icons/Burleson.png",
+          "./icons/Burleson_Icon.png",
           "./icons/burleson.png"
         ]
       },
@@ -697,12 +746,15 @@
         id: "clovis",
         name: "Tarpley Music — Clovis",
         shortName: "Clovis",
+        aliases: ["clovis", "tarpley music clovis", "tarpley music - clovis", "tarpleymusicclovis"],
         fallbackHex: "#C96A4E",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Clovis_Icon.jpg",
+          "./Location Icons/Clovis.png",
           "./Location Icons/Clovis_Icon.png",
-          "./icons/Clovis_Icon.jpg",
+          "./Location Icons/Clovis_Icon.jpg",
+          "./icons/Clovis.png",
+          "./icons/Clovis_Icon.png",
           "./icons/clovis.png"
         ]
       },
@@ -710,12 +762,15 @@
         id: "frisco",
         name: "Tarpley Music — Frisco",
         shortName: "Frisco",
+        aliases: ["frisco", "tarpley music frisco", "tarpley music - frisco", "tarpleymusicfrisco"],
         fallbackHex: "#C83232",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Frisco_Icon.jpg",
+          "./Location Icons/Frisco.png",
           "./Location Icons/Frisco_Icon.png",
-          "./icons/Frisco_Icon.jpg",
+          "./Location Icons/Frisco_Icon.jpg",
+          "./icons/Frisco.png",
+          "./icons/Frisco_Icon.png",
           "./icons/frisco.png"
         ]
       },
@@ -723,12 +778,15 @@
         id: "lubbock",
         name: "Tarpley Music — Lubbock",
         shortName: "Lubbock",
+        aliases: ["lubbock", "tarpley music lubbock", "tarpley music - lubbock", "tarpleymusiclubbock"],
         fallbackHex: "#56A3D5",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Lubbock_Icon.jpg",
+          "./Location Icons/Lubbock.png",
           "./Location Icons/Lubbock_Icon.png",
-          "./icons/Lubbock_Icon.jpg",
+          "./Location Icons/Lubbock_Icon.jpg",
+          "./icons/Lubbock.png",
+          "./icons/Lubbock_Icon.png",
           "./icons/lubbock.png"
         ]
       },
@@ -736,12 +794,15 @@
         id: "midland",
         name: "Tarpley Music — Midland",
         shortName: "Midland",
+        aliases: ["midland", "tarpley music midland", "tarpley music - midland", "tarpleymusicmidland"],
         fallbackHex: "#2E6F40",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Midland_Icon.jpg",
+          "./Location Icons/Midland.png",
           "./Location Icons/Midland_Icon.png",
-          "./icons/Midland_Icon.jpg",
+          "./Location Icons/Midland_Icon.jpg",
+          "./icons/Midland.png",
+          "./icons/Midland_Icon.png",
           "./icons/midland.png"
         ]
       },
@@ -749,12 +810,15 @@
         id: "odessa",
         name: "Tarpley Music — Odessa",
         shortName: "Odessa",
+        aliases: ["odessa", "tarpley music odessa", "tarpley music - odessa", "tarpleymusicodessa"],
         fallbackHex: "#7C4D8B",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Odessa_Icon.jpg",
+          "./Location Icons/Odessa.png",
           "./Location Icons/Odessa_Icon.png",
-          "./icons/Odessa_Icon.jpg",
+          "./Location Icons/Odessa_Icon.jpg",
+          "./icons/Odessa.png",
+          "./icons/Odessa_Icon.png",
           "./icons/odessa.png"
         ]
       },
@@ -762,23 +826,27 @@
         id: "san_angelo",
         name: "Tarpley Music — San Angelo",
         shortName: "San Angelo",
+        aliases: ["san_angelo", "san-angelo", "san angelo", "tarpley music san angelo", "tarpley music - san angelo", "tarpleymusicsanangelo"],
         fallbackHex: "#2B7A78",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/San_Angelo_Icon.jpg",
+          "./Location Icons/San Angelo.png",
+          "./Location Icons/San_Angelo.png",
           "./Location Icons/San_Angelo_Icon.png",
-          "./icons/San_Angelo_Icon.jpg",
+          "./Location Icons/San_Angelo_Icon.jpg",
+          "./icons/San Angelo.png",
+          "./icons/San_Angelo.png",
           "./icons/san_angelo.png"
         ]
       }
     ];
 
-    const STORAGE_KEY_DATA = "tarpley_gh_pages_datasets_v1";
-    const STORAGE_KEY_ACTIVE_LOC = "tarpley_gh_pages_active_loc_v1";
+    const STORAGE_KEY_DATA = "tarpley_gh_pages_datasets_v2";
+    const STORAGE_KEY_ACTIVE_LOC = "tarpley_gh_pages_active_loc_v2";
     const sampledThemeCache = {};
 
     // =========================================================================
-    // 2. APPLICATION STATE (ZERO HARDCODED METRICS)
+    // 2. APPLICATION STATE (ZERO HARDCODED STORE METRICS)
     // =========================================================================
     function createEmptyLocationBucket(locId) {
       return {
@@ -786,7 +854,8 @@
         dailyMap: {},       // key: `${locId}_${YYYY-MM-DD}`
         igPostsMap: {},     // key: `${locId}_${postId}`
         igStoriesMap: {},   // key: `${locId}_${postId}`
-        fbVideosMap: {}     // key: `${locId}_${videoAssetId}`
+        fbVideosMap: {},    // key: `${locId}_${videoAssetId}`
+        fbPostsMap: {}      // key: `${locId}_${postId}` (non-video FB posts)
       };
     }
 
@@ -798,8 +867,11 @@
       selectedDailyDate: null,
       contentFilter: "all",
       contentExpanded: false,
+      watchTimeExpanded: false,
       selectedRetentionVideoId: null,
+      retentionDropdownOpen: false,
       demoScopeVideoId: "all",
+      demoScopeDropdownOpen: false,
       selectedMatrixPostId: null,
       buckets: {}
     };
@@ -822,7 +894,8 @@
               dailyMap: parsed[locId].dailyMap || {},
               igPostsMap: parsed[locId].igPostsMap || {},
               igStoriesMap: parsed[locId].igStoriesMap || {},
-              fbVideosMap: parsed[locId].fbVideosMap || {}
+              fbVideosMap: parsed[locId].fbVideosMap || {},
+              fbPostsMap: parsed[locId].fbPostsMap || {}
             };
           }
         });
@@ -874,10 +947,6 @@
       return rgbToHex(r * (1 - amount), g * (1 - amount), b * (1 - amount));
     }
 
-    /**
-     * Samples ONLY the outer perimeter edge/corner pixels of an icon on a 64x64 canvas
-     * so the white center "T" monogram never skews the sampled brand background color.
-     */
     function extractDominantBackgroundHex(imgEl) {
       try {
         const size = 64;
@@ -904,7 +973,6 @@
             const b = imgData[idx + 2];
             const a = imgData[idx + 3];
 
-            // Ignore transparent or near-white border pixels
             if (a < 210) continue;
             if (r > 238 && g > 238 && b > 238) continue;
 
@@ -982,10 +1050,6 @@
       `;
     }
 
-    /**
-     * Attaches sequential icon candidates to a container element, sampling perimeter pixels on load
-     * and gracefully falling back to the location's SVG monogram if none resolve.
-     */
     function renderLocationAvatar(containerEl, locId, sampleTheme = false) {
       if (!containerEl) return;
       const profile = getLocationProfile(locId);
@@ -1030,12 +1094,60 @@
     }
 
     // =========================================================================
-    // 4. NON-DESTRUCTIVE META BUSINESS SUITE CSV PARSER & DEDUPLICATION ENGINE
+    // 4. ARRAYBUFFER UTF-16LE / UTF-8 DECODER & NON-DESTRUCTIVE CSV PARSER
     // =========================================================================
+    function decodeMetaCsvBuffer(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let text = "";
+
+      if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+        text = new TextDecoder("utf-16le").decode(buffer);
+      } else if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+        text = new TextDecoder("utf-16be").decode(buffer);
+      } else {
+        // Check for null-byte pattern indicative of BOM-less UTF-16LE
+        let nullCount = 0;
+        const sampleLen = Math.min(bytes.length, 120);
+        for (let i = 1; i < sampleLen; i += 2) {
+          if (bytes[i] === 0x00) nullCount++;
+        }
+        if (sampleLen > 10 && nullCount > sampleLen / 4) {
+          text = new TextDecoder("utf-16le").decode(buffer);
+        } else {
+          text = new TextDecoder("utf-8").decode(buffer);
+        }
+      }
+
+      return text.replace(/^\uFEFF/, "").replace(/\u0000/g, "");
+    }
+
+    function resolveStoreIdFromString(rawStr) {
+      if (!rawStr) return null;
+      const lower = String(rawStr).toLowerCase().trim();
+      for (const p of LOCATION_PROFILES) {
+        if (p.id === "corporate") continue;
+        if (p.id === lower || p.id.replace("_", "-") === lower) return p.id;
+        for (const alias of p.aliases) {
+          if (lower.includes(alias)) return p.id;
+        }
+      }
+      return null;
+    }
+
+    function resolveStoreIdFromPath(relPath) {
+      if (!relPath) return null;
+      const parts = String(relPath).replace(/\\/g, "/").split("/");
+      for (const seg of parts) {
+        const hit = resolveStoreIdFromString(seg);
+        if (hit) return hit;
+      }
+      return null;
+    }
+
     function parseCsvRows(rawText) {
       let text = String(rawText || "").replace(/^\uFEFF/, "");
-      // Strip Meta's leading `sep=,` directive if present
-      text = text.replace(/^sep=,\r?\n/i, "");
+      // Strip Meta's leading `sep=,` or `"sep=,"` directive if present
+      text = text.replace(/^"?sep=,"?\r?\n/i, "");
 
       const rows = [];
       let row = [];
@@ -1087,11 +1199,9 @@
     function normalizeDateKey(rawDate) {
       if (!rawDate) return null;
       const str = String(rawDate).trim();
-      // ISO YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS
       const isoMatch = str.match(/^(\d{4}-\d{2}-\d{2})/);
       if (isoMatch) return isoMatch[1];
 
-      // US MM/DD/YYYY
       const usMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       if (usMatch) {
         const mm = usMatch[1].padStart(2, "0");
@@ -1110,26 +1220,25 @@
 
     function classifyContentPillar(captionText) {
       const t = String(captionText || "").toLowerCase();
-      if (t.includes("accordion") || t.includes("hohner") || t.includes("roadshow")) return "Accordion Roadshow";
+      if (t.includes("accordion") || t.includes("hohner") || t.includes("anacleto") || t.includes("roadshow")) return "Accordion Roadshow";
       if (t.includes("silent night") || t.includes("mustang micro") || t.includes("shredding")) return "Silent Knight Skit";
-      if (t.includes("ngd") || t.includes("new guitar day") || t.includes("congrats") || t.includes("enjoy your new")) return "Customer NGD";
+      if (t.includes("ngd") || t.includes("new guitar day") || t.includes("congrats") || t.includes("enjoy your new") || t.includes("thanks for stopping")) return "Customer NGD";
       if (t.includes("flute") || t.includes("clarinet") || t.includes("trumpet") || t.includes("band") || t.includes("orchestra") || t.includes("piano")) return "Band & Orchestra";
-      if (t.includes("sale") || t.includes("tag takeover") || t.includes("black friday") || t.includes("gift card") || t.includes("holiday") || t.includes("giveaway")) return "Holiday & Promos";
+      if (t.includes("sale") || t.includes("tag takeover") || t.includes("black friday") || t.includes("gift card") || t.includes("holiday") || t.includes("giveaway") || t.includes("thanksgiving")) return "Holiday & Promos";
       return "Guitars & Gear";
     }
 
     /**
-     * Non-destructively ingests any Meta Business Suite CSV export into the target location bucket.
+     * Non-destructively ingests any Meta Business Suite CSV export.
+     * Auto-detects store ID from Page Name / Account Username columns when present.
      */
-    function ingestMetaCsvText(csvText, locationId, fileName = "upload.csv") {
-      const targetLoc = state.buckets[locationId] ? locationId : "waco";
-      const bucket = state.buckets[targetLoc];
+    function ingestMetaCsvText(csvText, fallbackLocationId, fileName = "upload.csv") {
       const rows = parseCsvRows(csvText);
       if (rows.length < 2) {
-        return { type: "empty", imported: 0, message: `Skipped empty file: ${fileName}` };
+        return { type: "empty", imported: 0, detectedLoc: null, message: `Skipped empty file: ${fileName}` };
       }
 
-      // Find the true header row (Meta daily exports often have a 1-cell metric title line above "Date,Primary")
+      // Meta daily trend files often have a 1-cell title banner above "Date,Primary"
       let headerIdx = 0;
       let metricBanner = "";
       if (rows[0].length === 1 && rows.length > 2) {
@@ -1144,10 +1253,30 @@
       const colIdx = (name) => headersLower.indexOf(name.toLowerCase());
       const findCol = (predicate) => headersLower.findIndex(predicate);
 
-      // 1. Check for Broken FB Post Export (empty Post ID + metadata computation error)
+      // Detect store from row metadata ('Page name', 'Account username', 'Account name')
+      const pageNameIdx = colIdx("page name");
+      const acctUserIdx = colIdx("account username");
+      const acctNameIdx = colIdx("account name");
+
+      const detectRowStore = (r) => {
+        const candidates = [
+          pageNameIdx >= 0 ? r[pageNameIdx] : "",
+          acctUserIdx >= 0 ? r[acctUserIdx] : "",
+          acctNameIdx >= 0 ? r[acctNameIdx] : ""
+        ];
+        for (const c of candidates) {
+          const hit = resolveStoreIdFromString(c);
+          if (hit) return hit;
+        }
+        return state.buckets[fallbackLocationId] ? fallbackLocationId : "waco";
+      };
+
+      let lastDetectedLoc = null;
+
+      // 1. Check for Broken FB Post Export (Meta metadata computation error)
       const dataCommentIdx = colIdx("data comment");
-      if (dataCommentIdx >= 0 && dataRows.some(r => String(r[dataCommentIdx] || "").toLowerCase().includes("error occurred while computing metadata"))) {
-        return { type: "skipped_error", imported: 0, message: `Skipped broken Meta export: ${fileName}` };
+      if (dataCommentIdx >= 0 && dataRows.every(r => !r[colIdx("post id")] && String(r[dataCommentIdx] || "").toLowerCase().includes("error occurred while computing metadata"))) {
+        return { type: "skipped_error", imported: 0, detectedLoc: null, message: `Skipped Meta metadata error export: ${fileName}` };
       }
 
       // 2. FB Video Assets Export (`Video asset ID` + `3-second video views`)
@@ -1157,6 +1286,7 @@
         const durIdx = colIdx("duration (sec)");
         const pubIdx = colIdx("publish time");
         const v3sIdx = colIdx("3-second video views");
+        const min1Idx = colIdx("1-minute video views");
         const viewsIdx = colIdx("views");
         const viewersIdx = colIdx("viewers");
         const secViewedIdx = colIdx("seconds viewed");
@@ -1168,14 +1298,12 @@
         const secRecIdx = colIdx("seconds viewed from recommendations");
         const secShrIdx = colIdx("seconds viewed from shares");
 
-        // Retention intervals 0..40
         const intervalIndices = [];
         for (let i = 0; i <= 40; i++) {
           const idx = findCol(h => h === `interval ${i}` || h.endsWith(`interval ${i}`));
           if (idx >= 0) intervalIndices.push({ step: i, idx });
         }
 
-        // Demographics & Countries
         const demoCols = [];
         const countryCols = [];
         headers.forEach((h, i) => {
@@ -1190,6 +1318,9 @@
         dataRows.forEach(r => {
           const vid = String(r[videoIdIdx] || "").trim();
           if (!vid) return;
+          const targetLoc = detectRowStore(r);
+          lastDetectedLoc = targetLoc;
+          const bucket = state.buckets[targetLoc];
           const key = `${targetLoc}_${vid}`;
           const existing = bucket.fbVideosMap[key] || {};
 
@@ -1216,6 +1347,7 @@
             duration: durIdx >= 0 ? toNum(r[durIdx]) : (existing.duration || 0),
             publishTime: pubIdx >= 0 ? (r[pubIdx] || existing.publishTime || "") : (existing.publishTime || ""),
             views3s: v3sIdx >= 0 ? toNum(r[v3sIdx]) : (existing.views3s || 0),
+            views1m: min1Idx >= 0 ? toNum(r[min1Idx]) : (existing.views1m || 0),
             totalViews: viewsIdx >= 0 ? toNum(r[viewsIdx]) : (existing.totalViews || 0),
             viewers: viewersIdx >= 0 ? toNum(r[viewersIdx]) : (existing.viewers || 0),
             secondsViewed: secViewedIdx >= 0 ? toNum(r[secViewedIdx]) : (existing.secondsViewed || 0),
@@ -1232,19 +1364,20 @@
           };
           count++;
         });
-        return { type: "fb_videos", imported: count, message: `Merged ${count} FB video assets (${fileName})` };
+        return { type: "fb_videos", imported: count, detectedLoc: lastDetectedLoc, message: `Merged ${count} FB video assets (${fileName})` };
       }
 
-      // 3. Instagram Stories vs. Instagram Feed/Reels/Carousels (`Post ID`)
+      // 3. Post-Level Exports (`Post ID`) -> Instagram Stories, Instagram Feed/Reels, or Facebook Non-Video Posts
       const postIdIdx = colIdx("post id");
       if (postIdIdx >= 0) {
-        const descIdx = colIdx("description");
+        const descIdx = colIdx("description") >= 0 ? colIdx("description") : colIdx("title");
         const durIdx = colIdx("duration (sec)");
         const pubIdx = colIdx("publish time");
         const typeIdx = colIdx("post type");
         const viewsIdx = colIdx("views");
         const reachIdx = colIdx("reach");
         const likesIdx = colIdx("likes");
+        const reactIdx = colIdx("reactions");
         const sharesIdx = colIdx("shares");
         const followsIdx = colIdx("follows");
         const commIdx = colIdx("comments");
@@ -1252,13 +1385,22 @@
         const repliesIdx = colIdx("replies");
         const navIdx = colIdx("navigation");
         const profVisitsIdx = colIdx("profile visits");
+        const linkClicksIdx = colIdx("link clicks");
 
-        const isStoryFile = navIdx >= 0 || repliesIdx >= 0 || dataRows.some(r => String(r[typeIdx] || "").toLowerCase().includes("story"));
+        const isIgPlatform = acctUserIdx >= 0 || savesIdx >= 0 || navIdx >= 0 ||
+          dataRows.some(r => String(r[typeIdx] || "").toLowerCase().startsWith("ig "));
+        const isStoryFile = navIdx >= 0 || repliesIdx >= 0 ||
+          dataRows.some(r => String(r[typeIdx] || "").toLowerCase().includes("story"));
 
         let count = 0;
         dataRows.forEach(r => {
           const pid = String(r[postIdIdx] || "").trim();
           if (!pid) return;
+          if (dataCommentIdx >= 0 && String(r[dataCommentIdx] || "").toLowerCase().includes("error occurred")) return;
+
+          const targetLoc = detectRowStore(r);
+          lastDetectedLoc = targetLoc;
+          const bucket = state.buckets[targetLoc];
           const key = `${targetLoc}_${pid}`;
           const postType = typeIdx >= 0 ? (r[typeIdx] || "") : "";
 
@@ -1279,7 +1421,7 @@
               profileVisits: profVisitsIdx >= 0 ? toNum(r[profVisitsIdx]) : (existing.profileVisits || 0),
               label: descIdx >= 0 && r[descIdx] ? r[descIdx] : (existing.label || `Instagram Story (${r[pubIdx] || pid})`)
             };
-          } else {
+          } else if (isIgPlatform) {
             const existing = bucket.igPostsMap[key] || {};
             const caption = descIdx >= 0 && r[descIdx] ? r[descIdx] : (existing.caption || "Instagram Post");
             bucket.igPostsMap[key] = {
@@ -1299,13 +1441,35 @@
               comments: commIdx >= 0 ? toNum(r[commIdx]) : (existing.comments || 0),
               saves: savesIdx >= 0 ? toNum(r[savesIdx]) : (existing.saves || 0)
             };
+          } else {
+            // Facebook Non-Video Post (Photos, Links, Status posts)
+            const existing = bucket.fbPostsMap[key] || {};
+            const caption = descIdx >= 0 && r[descIdx] ? r[descIdx] : (existing.caption || "Facebook Post");
+            bucket.fbPostsMap[key] = {
+              ...existing,
+              id: pid,
+              locationId: targetLoc,
+              caption,
+              pillar: classifyContentPillar(caption),
+              publishTime: pubIdx >= 0 ? (r[pubIdx] || existing.publishTime || "") : (existing.publishTime || ""),
+              type: postType || existing.type || "FB Post",
+              views: viewsIdx >= 0 ? toNum(r[viewsIdx]) : (existing.views || 0),
+              reach: reachIdx >= 0 ? toNum(r[reachIdx]) : (existing.reach || 0),
+              reactions: reactIdx >= 0 ? toNum(r[reactIdx]) : (likesIdx >= 0 ? toNum(r[likesIdx]) : (existing.reactions || 0)),
+              comments: commIdx >= 0 ? toNum(r[commIdx]) : (existing.comments || 0),
+              shares: sharesIdx >= 0 ? toNum(r[sharesIdx]) : (existing.shares || 0),
+              linkClicks: linkClicksIdx >= 0 ? toNum(r[linkClicksIdx]) : (existing.linkClicks || 0)
+            };
           }
           count++;
         });
+
+        const kindLabel = isStoryFile ? "IG Stories" : (isIgPlatform ? "IG Posts/Reels" : "FB Posts");
         return {
-          type: isStoryFile ? "ig_stories" : "ig_posts",
+          type: isStoryFile ? "ig_stories" : (isIgPlatform ? "ig_posts" : "fb_posts"),
           imported: count,
-          message: `Merged ${count} ${isStoryFile ? "IG Stories" : "IG Posts/Reels"} (${fileName})`
+          detectedLoc: lastDetectedLoc,
+          message: `Merged ${count} ${kindLabel} (${fileName})`
         };
       }
 
@@ -1322,6 +1486,9 @@
         dataRows.forEach(r => {
           const dt = normalizeDateKey(r[dateIdx]);
           if (!dt) return;
+          const targetLoc = detectRowStore(r);
+          lastDetectedLoc = targetLoc;
+          const bucket = state.buckets[targetLoc];
           const key = `${targetLoc}_${dt}`;
           const existing = bucket.dailyMap[key] || {
             date: dt,
@@ -1346,7 +1513,7 @@
           bucket.dailyMap[key] = existing;
           count++;
         });
-        return { type: "page_health", imported: count, message: `Merged ${count} Page Health daily rows (${fileName})` };
+        return { type: "page_health", imported: count, detectedLoc: lastDetectedLoc, message: `Merged ${count} Page Health daily rows (${fileName})` };
       }
 
       // 5. Daily Trend Metric Export (`Date,Primary` with metric title in banner or filename)
@@ -1363,7 +1530,10 @@
         else if (hint.includes("follow")) targetField = "follows";
 
         if (targetField) {
+          const targetLoc = state.buckets[fallbackLocationId] ? fallbackLocationId : "waco";
+          const bucket = state.buckets[targetLoc];
           let count = 0;
+
           dataRows.forEach(r => {
             const dt = normalizeDateKey(r[dateIdx]);
             if (!dt) return;
@@ -1387,15 +1557,16 @@
             bucket.dailyMap[key] = existing;
             count++;
           });
-          return { type: `daily_${targetField}`, imported: count, message: `Merged ${count} daily ${targetField} rows (${fileName})` };
+          return { type: `daily_${targetField}`, imported: count, detectedLoc: targetLoc, message: `Merged ${count} daily ${targetField} rows (${fileName})` };
         }
       }
 
-      return { type: "unknown", imported: 0, message: `Unrecognized CSV schema: ${fileName}` };
+      return { type: "unknown", imported: 0, detectedLoc: null, message: `Unrecognized CSV schema: ${fileName}` };
     }
 
     /**
-     * Loads ./data/manifest.json on startup and streams all historical CSVs chronologically.
+     * Loads ./data/manifest.json on startup, decodes every CSV as ArrayBuffer (UTF-16LE / UTF-8),
+     * and propagates detected store IDs across sibling files in the same folder.
      */
     async function loadGitHubManifestAndCsvs() {
       try {
@@ -1407,30 +1578,63 @@
         const manifest = await res.json();
         const locationsObj = manifest && manifest.locations ? manifest.locations : {};
 
-        const fetchTasks = [];
-        Object.entries(locationsObj).forEach(([rawLocKey, filePaths]) => {
-          const normalizedLoc = rawLocKey.toLowerCase().replace(/-/g, "_");
-          if (!state.buckets[normalizedLoc] || !Array.isArray(filePaths)) return;
-
-          // Sort chronologically by folder path so later snapshots update earlier ones cleanly
-          const sortedPaths = [...filePaths].sort();
-          sortedPaths.forEach(relPath => {
-            const cleanUrl = relPath.startsWith("./") ? relPath : `./${relPath}`;
-            fetchTasks.push(
-              fetch(`${cleanUrl}?t=${Date.now()}`)
-                .then(r => (r.ok ? r.text() : null))
-                .then(text => {
-                  if (text) ingestMetaCsvText(text, normalizedLoc, relPath.split("/").pop());
-                })
-                .catch(() => null)
-            );
-          });
+        // Collect all unique CSV paths across all manifest keys (even if folder name wasn't lowercase store)
+        const allPathsSet = new Set();
+        Object.values(locationsObj).forEach(arr => {
+          if (Array.isArray(arr)) arr.forEach(p => allPathsSet.add(p));
         });
 
-        if (fetchTasks.length > 0) {
-          await Promise.all(fetchTasks);
-          saveCachedDatasets();
+        const sortedPaths = Array.from(allPathsSet).sort();
+        if (!sortedPaths.length) {
+          renderAll();
+          return;
         }
+
+        // Fetch all CSVs as ArrayBuffers and decode UTF-16LE / UTF-8
+        const loadedFiles = await Promise.all(
+          sortedPaths.map(async (relPath) => {
+            try {
+              const cleanUrl = relPath.startsWith("./") ? relPath : `./${relPath}`;
+              const r = await fetch(`${cleanUrl}?t=${Date.now()}`);
+              if (!r.ok) return null;
+              const buf = await r.arrayBuffer();
+              const text = decodeMetaCsvBuffer(buf);
+              const dirKey = relPath.replace(/\\/g, "/").split("/").slice(0, -1).join("/");
+              const fileName = relPath.replace(/\\/g, "/").split("/").pop();
+              const pathStore = resolveStoreIdFromPath(relPath);
+              return { relPath, dirKey, fileName, pathStore, text };
+            } catch (e) {
+              return null;
+            }
+          })
+        );
+
+        const validFiles = loadedFiles.filter(Boolean);
+
+        // Pass 1: Ingest metadata-rich CSVs first so we discover the true store ID for each directory
+        const dirDetectedStore = {};
+        const deferredDailyFiles = [];
+
+        validFiles.forEach(f => {
+          const isDailyOnly = /^(views|viewers|interactions|link clicks|visits|follows)\.csv$/i.test(f.fileName);
+          if (isDailyOnly) {
+            deferredDailyFiles.push(f);
+          } else {
+            const fallback = f.pathStore || "waco";
+            const result = ingestMetaCsvText(f.text, fallback, f.fileName);
+            if (result.detectedLoc) {
+              dirDetectedStore[f.dirKey] = result.detectedLoc;
+            }
+          }
+        });
+
+        // Pass 2: Ingest daily trend CSVs using sibling-detected store ID or path store ID
+        deferredDailyFiles.forEach(f => {
+          const targetLoc = dirDetectedStore[f.dirKey] || f.pathStore || "waco";
+          ingestMetaCsvText(f.text, targetLoc, f.fileName);
+        });
+
+        saveCachedDatasets();
       } catch (err) {
         console.info("Manifest fetch skipped or offline; using cached/uploaded CSV data.");
       }
@@ -1446,6 +1650,7 @@
         const igPosts = [];
         const igStories = [];
         const fbVideos = [];
+        const fbPosts = [];
 
         Object.values(state.buckets).forEach(b => {
           Object.values(b.dailyMap).forEach(d => {
@@ -1482,6 +1687,7 @@
           Object.values(b.igPostsMap).forEach(p => igPosts.push(p));
           Object.values(b.igStoriesMap).forEach(s => igStories.push(s));
           Object.values(b.fbVideosMap).forEach(v => fbVideos.push(v));
+          Object.values(b.fbPostsMap || {}).forEach(fp => fbPosts.push(fp));
         });
 
         return {
@@ -1489,7 +1695,8 @@
           daily: Object.values(combinedDaily).sort((a, b) => a.date.localeCompare(b.date)),
           igPosts,
           igStories,
-          fbVideos
+          fbVideos,
+          fbPosts
         };
       }
 
@@ -1499,7 +1706,8 @@
         daily: Object.values(b.dailyMap).sort((a, b) => a.date.localeCompare(b.date)),
         igPosts: Object.values(b.igPostsMap),
         igStories: Object.values(b.igStoriesMap),
-        fbVideos: Object.values(b.fbVideosMap)
+        fbVideos: Object.values(b.fbVideosMap),
+        fbPosts: Object.values(b.fbPostsMap || {})
       };
     }
 
@@ -1626,12 +1834,12 @@
     function getBucketRecordCount(locId) {
       if (locId === "corporate") {
         return Object.values(state.buckets).reduce((sum, b) => {
-          return sum + Object.keys(b.dailyMap).length + Object.keys(b.igPostsMap).length + Object.keys(b.fbVideosMap).length;
+          return sum + Object.keys(b.dailyMap).length + Object.keys(b.igPostsMap).length + Object.keys(b.fbVideosMap).length + Object.keys(b.fbPostsMap || {}).length;
         }, 0);
       }
       const b = state.buckets[locId];
       if (!b) return 0;
-      return Object.keys(b.dailyMap).length + Object.keys(b.igPostsMap).length + Object.keys(b.fbVideosMap).length;
+      return Object.keys(b.dailyMap).length + Object.keys(b.igPostsMap).length + Object.keys(b.fbVideosMap).length + Object.keys(b.fbPostsMap || {}).length;
     }
 
     function renderLocationModalList() {
@@ -1687,8 +1895,7 @@
 
       listEl.querySelectorAll(".loc-option-card").forEach(btn => {
         btn.addEventListener("click", () => {
-          const chosenId = btn.dataset.locId;
-          selectLocation(chosenId);
+          selectLocation(btn.dataset.locId);
         });
       });
     }
@@ -1697,11 +1904,12 @@
       state.activeLocationId = locId;
       state.selectedDailyDate = null;
       state.selectedRetentionVideoId = null;
+      state.retentionDropdownOpen = false;
       state.demoScopeVideoId = "all";
+      state.demoScopeDropdownOpen = false;
       state.selectedMatrixPostId = null;
       localStorage.setItem(STORAGE_KEY_ACTIVE_LOC, locId);
 
-      // Immediately highlight selected card inside modal for visual confirmation
       renderLocationModalList();
 
       try {
@@ -1723,17 +1931,14 @@
       const profile = getLocationProfile(state.activeLocationId);
       applyThemeVariables(state.activeLocationId);
 
-      // Update Header
       document.getElementById("headerStoreName").textContent = profile.name;
       renderLocationAvatar(document.getElementById("headerAvatarWrap"), state.activeLocationId, true);
 
-      // Update Window Chips
       document.querySelectorAll(".window-chip").forEach(btn => {
         const active = btn.dataset.window === state.windowDays;
-        btn.className = `window-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${active ? "chip-active" : "chip-idle"}`;
+        btn.className = `window-chip px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${active ? "chip-active" : "chip-idle"}`;
       });
 
-      // Update Tab Navigation Buttons
       document.querySelectorAll(".nav-tab-btn").forEach(btn => {
         const active = btn.dataset.tab === state.activeTab;
         btn.className = `nav-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${active ? "chip-active shadow-xs" : "text-[#57534E] hover:text-[#1C1917]"}`;
@@ -1745,9 +1950,17 @@
 
       const ds = getActiveDataset();
       const comp = computePeriodComparison(ds.daily, state.windowDays);
-      document.getElementById("headerDateSubtitle").textContent = comp.rangeLabel;
 
-      const hasAnyData = ds.daily.length > 0 || ds.igPosts.length > 0 || ds.igStories.length > 0 || ds.fbVideos.length > 0;
+      // Build subtitle from daily dates or post publish dates
+      if (ds.daily.length > 0) {
+        document.getElementById("headerDateSubtitle").textContent = comp.rangeLabel;
+      } else if (ds.igPosts.length > 0 || ds.fbVideos.length > 0) {
+        document.getElementById("headerDateSubtitle").textContent = `${ds.igPosts.length + ds.fbVideos.length} Content Assets Loaded`;
+      } else {
+        document.getElementById("headerDateSubtitle").textContent = "Awaiting Meta CSVs";
+      }
+
+      const hasAnyData = ds.daily.length > 0 || ds.igPosts.length > 0 || ds.igStories.length > 0 || ds.fbVideos.length > 0 || ds.fbPosts.length > 0;
       const emptyBanner = document.getElementById("emptyStateBanner");
 
       if (!hasAnyData) {
@@ -1769,7 +1982,7 @@
     // -------------------------------------------------------------------------
     function renderDeltaBadge(deltaObj) {
       if (!deltaObj || deltaObj.pctChange === null || !Number.isFinite(deltaObj.pctChange)) {
-        return `<span class="text-[11px] font-medium text-[#78716C]">No prior period</span>`;
+        return "";
       }
       const val = deltaObj.pctChange;
       const sign = val >= 0 ? "+" : "";
@@ -1789,23 +2002,29 @@
       const totalFollows = sum(activeDaily, "follows");
       const totalVisits = sum(activeDaily, "visits");
 
+      const igReach = ds.igPosts.reduce((s, p) => s + (p.reach || 0), 0) + ds.igStories.reduce((s, st) => s + (st.reach || 0), 0);
+      const igViews = ds.igPosts.reduce((s, p) => s + (p.views || 0), 0) + ds.igStories.reduce((s, st) => s + (st.views || 0), 0);
+      const crossEngagement =
+        sum(activeDaily, "interactions") +
+        ds.igPosts.reduce((s, p) => s + (p.likes || 0) + (p.comments || 0) + (p.shares || 0) + (p.saves || 0), 0);
+
       const hintEl = document.getElementById("comparisonSummaryHint");
       hintEl.textContent = comp.hasComparison
         ? `Comparing ${comp.current.length}d vs. prior ${comp.previous.length}d window`
         : `${activeDaily.length} historical day${activeDaily.length === 1 ? "" : "s"} loaded`;
 
       const kpis = [
-        { label: "Total FB Views", value: fmtNum(totalViews), sub: "Page & video impressions", delta: comp.deltas.views },
-        { label: "Total FB Viewers", value: fmtNum(totalViewers), sub: "Unique viewers reached", delta: comp.deltas.viewers },
+        { label: "Total FB Views", value: fmtNum(totalViews), sub: "Daily FB page & video views", delta: comp.deltas.views },
+        { label: "Total FB Viewers", value: fmtNum(totalViewers), sub: "Unique daily viewers reached", delta: comp.deltas.viewers },
         { label: "Link Clicks", value: fmtNum(totalClicks), sub: "Website & showroom taps", delta: comp.deltas.clicks },
-        { label: "Net Page Follows", value: `+${fmtNum(totalFollows)}`, sub: `${fmtNum(totalVisits)} profile visits`, delta: comp.deltas.follows }
+        { label: "Net Page Follows", value: `+${fmtNum(totalFollows)}`, sub: `${fmtNum(totalVisits)} profile visits`, delta: comp.deltas.follows },
+        { label: "IG Reach & Views", value: fmtNum(igReach), sub: `${fmtNum(igViews)} total IG plays/views`, delta: null },
+        { label: "Cross-Platform Actions", value: fmtNum(crossEngagement), sub: "FB + IG reactions, comments, saves", delta: comp.deltas.interactions }
       ];
 
       document.getElementById("overviewKpiGrid").innerHTML = kpis.map(k => `
-        <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-[11px] font-bold text-[#78716C] uppercase tracking-wider">${k.label}</span>
-          </div>
+        <div class="card-surface p-3.5 sm:p-4 flex flex-col justify-between gap-1.5">
+          <span class="text-[11px] font-bold text-[#78716C] uppercase tracking-wider">${k.label}</span>
           <div class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1C1917]">${k.value}</div>
           <div class="flex flex-wrap items-center justify-between gap-1 pt-0.5">
             <span class="text-[11px] text-[#78716C]">${k.sub}</span>
@@ -1823,9 +2042,9 @@
           const dArr = Object.values(b.dailyMap);
           const igArr = Object.values(b.igPostsMap);
           const fbViews = dArr.reduce((s, d) => s + (d.views || 0), 0);
-          const igReach = igArr.reduce((s, x) => s + (x.reach || 0), 0);
+          const igR = igArr.reduce((s, x) => s + (x.reach || 0), 0);
           const interactions = dArr.reduce((s, d) => s + (d.interactions || 0), 0);
-          return { profile: p, fbViews, igReach, interactions, hasData: dArr.length > 0 || igArr.length > 0 };
+          return { profile: p, fbViews, igReach: igR, interactions, hasData: dArr.length > 0 || igArr.length > 0 };
         }).sort((a, b) => (b.fbViews + b.igReach) - (a.fbViews + a.igReach));
 
         const activeCount = storeRows.filter(r => r.hasData).length;
@@ -1858,10 +2077,9 @@
         lbCard.classList.add("hidden");
       }
 
-      // Daily Metric Chips
       document.querySelectorAll(".daily-metric-chip").forEach(btn => {
         const active = btn.dataset.metric === state.dailyMetric;
-        btn.className = `daily-metric-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${active ? "chip-active" : "chip-idle"}`;
+        btn.className = `daily-metric-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${active ? "chip-active" : "chip-idle"}`;
       });
 
       renderDailyChart(activeDaily);
@@ -1876,7 +2094,7 @@
 
       if (!dailyRecords.length) {
         dateLabelEl.textContent = "No daily trajectory data";
-        metricsEl.innerHTML = `<span>Import Meta daily trend CSVs to view the timeline.</span>`;
+        metricsEl.innerHTML = `<span>Import Meta daily trend CSVs (Views.csv, Viewers.csv, etc.) to view the timeline.</span>`;
         container.innerHTML = "";
         return;
       }
@@ -1939,7 +2157,6 @@
         let tickLabel = "";
         const isFirst = i === 0;
         const isLast = i === n - 1;
-        // Suppress stride tick if within 4 bars of the final bar so labels never overlap
         const isStride = i > 0 && i % stride === 0 && (n - 1 - i) >= 4;
 
         if (isFirst || isLast || isStride) {
@@ -2032,6 +2249,10 @@
         const inter = (v.reactions || 0) + (v.comments || 0) + (v.shares || 0);
         add(v.pillar || classifyContentPillar(v.title), v.totalViews || v.views3s || 0, inter);
       });
+      (ds.fbPosts || []).forEach(fp => {
+        const inter = (fp.reactions || 0) + (fp.comments || 0) + (fp.shares || 0);
+        add(fp.pillar || classifyContentPillar(fp.caption), fp.views || fp.reach || 0, inter);
+      });
 
       return Object.values(map).sort((a, b) => b.views - a.views);
     }
@@ -2078,28 +2299,190 @@
       const igPosts = ds.igPosts || [];
       const igStories = ds.igStories || [];
       const fbVideos = ds.fbVideos || [];
+      const fbPosts = ds.fbPosts || [];
 
-      const totalIgViews = igPosts.reduce((s, p) => s + (p.views || 0), 0) + igStories.reduce((s, st) => s + (st.views || 0), 0);
-      const totalFbPlays = fbVideos.reduce((s, v) => s + (v.totalViews || v.views3s || 0), 0);
-      const totalAssets = igPosts.length + igStories.length + fbVideos.length;
-      const totalActions =
-        igPosts.reduce((s, p) => s + (p.likes || 0) + (p.comments || 0) + (p.shares || 0) + (p.saves || 0), 0) +
-        fbVideos.reduce((s, v) => s + (v.reactions || 0) + (v.comments || 0) + (v.shares || 0), 0);
+      const feedViews = igPosts.reduce((s, p) => s + (p.views || 0), 0);
+      const feedReach = igPosts.reduce((s, p) => s + (p.reach || 0), 0);
+      const feedFollows = igPosts.reduce((s, p) => s + (p.follows || 0), 0);
 
-      document.getElementById("contentSummaryStrip").innerHTML = [
-        { label: "Total Assets", val: fmtNum(totalAssets), sub: `${igPosts.length} IG • ${igStories.length} Stories • ${fbVideos.length} FB` },
-        { label: "IG Total Views", val: fmtNum(totalIgViews), sub: "Feed, Reels & Stories" },
-        { label: "FB Video Views", val: fmtNum(totalFbPlays), sub: `${fmtNum(fbVideos.reduce((s, v) => s + (v.views3s || 0), 0))} 3-sec views` },
-        { label: "Cross-Platform Actions", val: fmtNum(totalActions), sub: "Likes, comments, shares, saves" }
-      ].map(c => `
-        <div class="card-surface p-3.5">
-          <div class="text-[11px] font-bold text-[#78716C] uppercase">${c.label}</div>
-          <div class="text-xl font-extrabold text-[#1C1917] mt-1">${c.val}</div>
-          <div class="text-[11px] text-[#78716C] mt-0.5">${c.sub}</div>
+      const storyViews = igStories.reduce((s, st) => s + (st.views || 0), 0);
+      const storyReach = igStories.reduce((s, st) => s + (st.reach || 0), 0);
+      const storyNav = igStories.reduce((s, st) => s + (st.navigation || 0), 0);
+      const storyProfileVisits = igStories.reduce((s, st) => s + (st.profileVisits || 0), 0);
+
+      document.getElementById("contentSummaryStrip").innerHTML = `
+        <div class="card-surface p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase brand-soft-bg brand-text">IG Feed, Reels &amp; Carousels</span>
+            <span class="text-xs font-bold text-[#78716C]">${igPosts.length} posts</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Views</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(feedViews)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Reach</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(feedReach)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Follows</div>
+              <div class="text-base sm:text-lg font-extrabold text-emerald-700">+${fmtNum(feedFollows)}</div>
+            </div>
+          </div>
         </div>
-      `).join("");
 
-      // Format Breakdown Card
+        <div class="card-surface p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200">Instagram Stories</span>
+            <span class="text-xs font-bold text-[#78716C]">${igStories.length} stories</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Views</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(storyViews)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Reach</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(storyReach)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Nav / Visits</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#D97706]">${fmtNum(storyNav)} / ${fmtNum(storyProfileVisits)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Filter Chips
+      document.querySelectorAll(".content-filter-chip").forEach(btn => {
+        const active = btn.dataset.cfilter === state.contentFilter;
+        btn.className = `content-filter-chip px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${active ? "chip-active" : "chip-idle"}`;
+      });
+
+      // Unified Cross-Platform Items (IG Feed/Reels + FB Videos + FB Non-Video Posts)
+      const unified = [];
+      igPosts.forEach(p => {
+        const inter = (p.likes || 0) + (p.comments || 0) + (p.shares || 0) + (p.saves || 0);
+        const err = p.reach > 0 ? ((inter / p.reach) * 100).toFixed(1) : "0.0";
+        unified.push({
+          platform: "instagram",
+          subtype: (p.type || "").toLowerCase().includes("reel") ? "reels" : "post",
+          badge: p.type || "IG Post",
+          badgeCls: "bg-pink-50 text-pink-700 border-pink-200",
+          title: p.caption || "Instagram Post",
+          pillar: p.pillar || classifyContentPillar(p.caption),
+          date: p.publishTime || "",
+          views: p.views || 0,
+          reach: p.reach || 0,
+          interactions: inter,
+          extra: `${err}% ERR`
+        });
+      });
+      fbVideos.forEach(v => {
+        const inter = (v.reactions || 0) + (v.comments || 0) + (v.shares || 0);
+        unified.push({
+          platform: "facebook",
+          subtype: "reels",
+          badge: "FB Video",
+          badgeCls: "bg-blue-50 text-blue-700 border-blue-200",
+          title: v.title || "Facebook Video",
+          pillar: v.pillar || classifyContentPillar(v.title),
+          date: v.publishTime || "",
+          views: v.totalViews || v.views3s || 0,
+          reach: v.views3s || 0,
+          interactions: inter,
+          extra: `${(v.avgSeconds || 0).toFixed(1)}s avg watch`
+        });
+      });
+      fbPosts.forEach(fp => {
+        const inter = (fp.reactions || 0) + (fp.comments || 0) + (fp.shares || 0);
+        unified.push({
+          platform: "facebook",
+          subtype: "post",
+          badge: fp.type || "FB Post",
+          badgeCls: "bg-sky-50 text-sky-700 border-sky-200",
+          title: fp.caption || "Facebook Post",
+          pillar: fp.pillar || classifyContentPillar(fp.caption),
+          date: fp.publishTime || "",
+          views: fp.views || fp.reach || 0,
+          reach: fp.reach || 0,
+          interactions: inter,
+          extra: fp.linkClicks ? `${fmtNum(fp.linkClicks)} clicks` : `${fmtNum(inter)} actions`
+        });
+      });
+
+      const filtered = unified.filter(item => {
+        if (state.contentFilter === "all") return true;
+        if (state.contentFilter === "instagram") return item.platform === "instagram";
+        if (state.contentFilter === "facebook") return item.platform === "facebook";
+        if (state.contentFilter === "reels") return item.subtype === "reels";
+        return true;
+      }).sort((a, b) => b.views - a.views);
+
+      const listEl = document.getElementById("unifiedContentList");
+      const expandWrap = document.getElementById("contentExpandWrap");
+      const expandBtn = document.getElementById("toggleContentExpandBtn");
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="py-6 text-center text-xs text-[#78716C]">No content items match this filter.</div>`;
+        expandWrap.classList.add("hidden");
+      } else {
+        const visible = state.contentExpanded ? filtered : filtered.slice(0, 3);
+        listEl.innerHTML = visible.map(item => `
+          <div class="py-3.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${item.badgeCls}">${escapeHtml(item.badge)}</span>
+                <span class="text-[11px] font-bold brand-text">${escapeHtml(item.pillar)}</span>
+              </div>
+              <span class="text-[11px] text-[#78716C]">${escapeHtml(item.date)}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-[#1C1917] line-clamp-2">${escapeHtml(item.title)}</p>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#57534E]">
+              <span>Views: <strong class="text-[#1C1917]">${fmtNum(item.views)}</strong></span>
+              <span>Reach / 3s: <strong class="text-[#1C1917]">${fmtNum(item.reach)}</strong></span>
+              <span>Actions: <strong class="text-[#1C1917]">${fmtNum(item.interactions)}</strong></span>
+              <span class="font-bold text-[#D97706]">${escapeHtml(item.extra)}</span>
+            </div>
+          </div>
+        `).join("");
+
+        if (filtered.length > 3) {
+          expandWrap.classList.remove("hidden");
+          expandBtn.textContent = state.contentExpanded
+            ? "Collapse to top 3 ▴"
+            : `Show all ${filtered.length} items ▾`;
+        } else {
+          expandWrap.classList.add("hidden");
+        }
+      }
+
+      // Instagram Stories Log (Accordion Body)
+      document.getElementById("storiesCountBadge").textContent = `${igStories.length} ${igStories.length === 1 ? "Story" : "Stories"}`;
+      const storiesListEl = document.getElementById("igStoriesList");
+      if (!igStories.length) {
+        storiesListEl.innerHTML = `<div class="py-4 text-xs text-[#78716C]">No Instagram Story exports loaded yet.</div>`;
+      } else {
+        const sortedStories = [...igStories].sort((a, b) => (b.views || 0) - (a.views || 0));
+        storiesListEl.innerHTML = sortedStories.map(st => `
+          <div class="py-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[#1C1917] truncate">${escapeHtml(st.label || "Instagram Story")}</span>
+              <span class="text-[11px] text-[#78716C] shrink-0">${escapeHtml(st.publishTime || "")}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#57534E]">
+              <span>Views: <strong class="text-[#1C1917]">${fmtNum(st.views)}</strong></span>
+              <span>Reach: <strong class="text-[#1C1917]">${fmtNum(st.reach)}</strong></span>
+              <span>Navigation: <strong class="text-[#D97706]">${fmtNum(st.navigation)}</strong></span>
+              <span>Replies: <strong class="text-[#1C1917]">${fmtNum(st.replies)}</strong></span>
+              <span>Profile Visits: <strong class="brand-text">${fmtNum(st.profileVisits)}</strong></span>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // Format & Publishing Window Insights
       const formats = [
         { name: "IG Reels", items: igPosts.filter(p => (p.type || "").toLowerCase().includes("reel")), viewsFn: p => p.views || 0 },
         { name: "IG Images", items: igPosts.filter(p => (p.type || "").toLowerCase().includes("image")), viewsFn: p => p.views || 0 },
@@ -2125,145 +2508,80 @@
           </div>
         `;
       }).join("");
-
-      // Filter Chips
-      document.querySelectorAll(".content-filter-chip").forEach(btn => {
-        const active = btn.dataset.cfilter === state.contentFilter;
-        btn.className = `content-filter-chip px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${active ? "chip-active" : "chip-idle"}`;
-      });
-
-      // Unified Cross-Platform Items
-      const unified = [];
-      igPosts.forEach(p => {
-        const inter = (p.likes || 0) + (p.comments || 0) + (p.shares || 0) + (p.saves || 0);
-        const err = p.reach > 0 ? ((inter / p.reach) * 100).toFixed(1) : "0.0";
-        unified.push({
-          platform: "instagram",
-          subtype: (p.type || "").toLowerCase().includes("reel") ? "reels" : "post",
-          badge: p.type || "IG Post",
-          badgeCls: "bg-pink-50 text-pink-700 border-pink-200",
-          title: p.caption || "Instagram Post",
-          pillar: p.pillar || classifyContentPillar(p.caption),
-          date: p.publishTime || "",
-          views: p.views || 0,
-          reach: p.reach || 0,
-          interactions: inter,
-          extra: `${err}% ERR`
-        });
-      });
-      igStories.forEach(st => {
-        unified.push({
-          platform: "instagram",
-          subtype: "stories",
-          badge: "IG Story",
-          badgeCls: "bg-purple-50 text-purple-700 border-purple-200",
-          title: st.label || "Instagram Story",
-          pillar: "Story Slide",
-          date: st.publishTime || "",
-          views: st.views || 0,
-          reach: st.reach || 0,
-          interactions: (st.likes || 0) + (st.replies || 0) + (st.shares || 0),
-          extra: `${fmtNum(st.navigation || 0)} nav taps`
-        });
-      });
-      fbVideos.forEach(v => {
-        const inter = (v.reactions || 0) + (v.comments || 0) + (v.shares || 0);
-        unified.push({
-          platform: "facebook",
-          subtype: "video",
-          badge: "FB Video",
-          badgeCls: "bg-blue-50 text-blue-700 border-blue-200",
-          title: v.title || "Facebook Video",
-          pillar: v.pillar || classifyContentPillar(v.title),
-          date: v.publishTime || "",
-          views: v.totalViews || v.views3s || 0,
-          reach: v.views3s || 0,
-          interactions: inter,
-          extra: `${(v.avgSeconds || 0).toFixed(1)}s avg watch`
-        });
-      });
-
-      const filtered = unified.filter(item => {
-        if (state.contentFilter === "all") return true;
-        if (state.contentFilter === "instagram") return item.platform === "instagram";
-        if (state.contentFilter === "facebook") return item.platform === "facebook";
-        if (state.contentFilter === "reels") return item.subtype === "reels";
-        if (state.contentFilter === "stories") return item.subtype === "stories";
-        return true;
-      }).sort((a, b) => b.views - a.views);
-
-      const listEl = document.getElementById("unifiedContentList");
-      const expandWrap = document.getElementById("contentExpandWrap");
-      const expandBtn = document.getElementById("toggleContentExpandBtn");
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="py-6 text-center text-xs text-[#78716C]">No content items match this filter.</div>`;
-        expandWrap.classList.add("hidden");
-        return;
-      }
-
-      const visible = state.contentExpanded ? filtered : filtered.slice(0, 3);
-      listEl.innerHTML = visible.map(item => `
-        <div class="py-3.5 space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${item.badgeCls}">${escapeHtml(item.badge)}</span>
-              <span class="text-[11px] font-bold brand-text">${escapeHtml(item.pillar)}</span>
-            </div>
-            <span class="text-[11px] text-[#78716C]">${escapeHtml(item.date)}</span>
-          </div>
-          <p class="text-xs sm:text-sm font-semibold text-[#1C1917] line-clamp-2">${escapeHtml(item.title)}</p>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#57534E]">
-            <span>Views: <strong class="text-[#1C1917]">${fmtNum(item.views)}</strong></span>
-            <span>Reach / 3s: <strong class="text-[#1C1917]">${fmtNum(item.reach)}</strong></span>
-            <span>Actions: <strong class="text-[#1C1917]">${fmtNum(item.interactions)}</strong></span>
-            <span class="font-bold text-[#D97706]">${escapeHtml(item.extra)}</span>
-          </div>
-        </div>
-      `).join("");
-
-      if (filtered.length > 3) {
-        expandWrap.classList.remove("hidden");
-        expandBtn.textContent = state.contentExpanded
-          ? "Collapse to top 3 ▴"
-          : `Show all ${filtered.length} items ▾`;
-      } else {
-        expandWrap.classList.add("hidden");
-      }
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 3: VIDEO (FB VIDEO TELEMETRY + 41-POINT RETENTION + DEMOGRAPHICS)
+    // VIEW 3: VIDEO (CROSS-PLATFORM FB VIDEO + IG REELS, ACCORDION CHIPS)
     // -------------------------------------------------------------------------
     function renderVideoTab(ds) {
       const videos = [...(ds.fbVideos || [])].sort((a, b) => (b.secondsViewed || 0) - (a.secondsViewed || 0));
       const igReels = (ds.igPosts || []).filter(p => (p.type || "").toLowerCase().includes("reel"));
 
       const total3s = videos.reduce((s, v) => s + (v.views3s || 0), 0);
+      const total1m = videos.reduce((s, v) => s + (v.views1m || 0), 0);
       const totalSec = videos.reduce((s, v) => s + (v.secondsViewed || 0), 0);
       const totalHours = (totalSec / 3600).toFixed(1);
+
       const reelViews = igReels.reduce((s, r) => s + (r.views || 0), 0);
+      const reelReach = igReels.reduce((s, r) => s + (r.reach || 0), 0);
+      const reelActions = igReels.reduce((s, r) => s + (r.likes || 0) + (r.comments || 0) + (r.shares || 0) + (r.saves || 0), 0);
 
-      document.getElementById("videoSummaryStrip").innerHTML = [
-        { label: "FB 3-Sec Views", val: fmtNum(total3s), sub: `${videos.length} FB video assets` },
-        { label: "Total Watch Time", val: `${totalHours} hrs`, sub: `${fmtNum(totalSec)} seconds viewed` },
-        { label: "IG Reel Views", val: fmtNum(reelViews), sub: `${igReels.length} cross-posted reels` },
-        { label: "Avg Hold Time", val: videos.length ? `${(videos.reduce((s, v) => s + (v.avgSeconds || 0), 0) / videos.length).toFixed(1)}s` : "0.0s", sub: "Across all FB videos" }
-      ].map(c => `
-        <div class="card-surface p-3.5">
-          <div class="text-[11px] font-bold text-[#78716C] uppercase">${c.label}</div>
-          <div class="text-xl font-extrabold text-[#1C1917] mt-1">${c.val}</div>
-          <div class="text-[11px] text-[#78716C] mt-0.5">${c.sub}</div>
+      document.getElementById("videoSummaryStrip").innerHTML = `
+        <div class="card-surface p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase brand-soft-bg brand-text">Facebook Videos</span>
+            <span class="text-xs font-bold text-[#78716C]">${videos.length} videos</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">3-Sec Views</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(total3s)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">1-Min Views</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(total1m)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Watch Time</div>
+              <div class="text-base sm:text-lg font-extrabold brand-text">${totalHours} hrs</div>
+            </div>
+          </div>
         </div>
-      `).join("");
 
-      // Watch-Time Sources List
+        <div class="card-surface p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-pink-50 text-pink-700 border border-pink-200">Instagram Reels</span>
+            <span class="text-xs font-bold text-[#78716C]">${igReels.length} reels</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Reel Views</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(reelViews)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Reel Reach</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#1C1917]">${fmtNum(reelReach)}</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#78716C] uppercase">Interactions</div>
+              <div class="text-base sm:text-lg font-extrabold text-[#D97706]">${fmtNum(reelActions)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Watch-Time Sources List (Top-3 Collapsible)
       const wtEl = document.getElementById("watchTimeSourcesList");
+      const wtExpandWrap = document.getElementById("watchTimeExpandWrap");
+      const wtExpandBtn = document.getElementById("toggleWatchTimeExpandBtn");
+
       if (!videos.length) {
         wtEl.innerHTML = `<p class="text-xs text-[#78716C]">Import Facebook Video Asset CSVs to inspect watch-time sources and 41-point retention curves.</p>`;
+        wtExpandWrap.classList.add("hidden");
       } else {
         const theme = getLocationTheme(state.activeLocationId);
-        wtEl.innerHTML = videos.map(v => {
+        const visibleVideos = state.watchTimeExpanded ? videos : videos.slice(0, 3);
+        wtEl.innerHTML = visibleVideos.map(v => {
           const total = (v.secRecs || 0) + (v.secFollowers || 0) + (v.secShares || 0) || (v.secondsViewed || 1);
           const recPct = Math.round(((v.secRecs || 0) / total) * 100);
           const folPct = Math.round(((v.secFollowers || 0) / total) * 100);
@@ -2276,7 +2594,7 @@
                 <span class="text-xs font-extrabold text-[#1C1917] shrink-0">${((v.secondsViewed || 0) / 3600).toFixed(1)} hrs</span>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-[#78716C]">
-                <span>${fmtNum(v.views3s)} 3s views • ${(v.avgSeconds || 0).toFixed(2)}s avg watch</span>
+                <span>${fmtNum(v.views3s)} 3s views • ${fmtNum(v.views1m || 0)} 1m views • ${(v.avgSeconds || 0).toFixed(2)}s avg</span>
                 <span>Recs ${recPct}% • Followers ${folPct}% • Shares ${shrPct}%</span>
               </div>
               <div class="w-full h-2.5 rounded-full bg-[#F4F1EC] overflow-hidden flex">
@@ -2287,35 +2605,116 @@
             </div>
           `;
         }).join("");
+
+        if (videos.length > 3) {
+          wtExpandWrap.classList.remove("hidden");
+          wtExpandBtn.textContent = state.watchTimeExpanded
+            ? "Collapse to top 3 ▴"
+            : `Show all ${videos.length} videos ▾`;
+        } else {
+          wtExpandWrap.classList.add("hidden");
+        }
       }
 
-      // 41-Point Retention Curve Selector & Chart
-      const retSelect = document.getElementById("retentionVideoSelect");
+      // Single-Line Accordion Selector Chip for 41-Point Retention Curve
+      const retAccWrap = document.getElementById("retentionAccordionWrap");
       if (!videos.length) {
-        retSelect.innerHTML = `<option value="">No video assets available</option>`;
+        retAccWrap.innerHTML = "";
         document.getElementById("retentionBenchmarksGrid").innerHTML = "";
         document.getElementById("retentionCurveChartContainer").innerHTML = "";
       } else {
         if (!state.selectedRetentionVideoId || !videos.some(v => v.id === state.selectedRetentionVideoId)) {
           state.selectedRetentionVideoId = videos[0].id;
         }
-        retSelect.innerHTML = videos.map(v => `
-          <option value="${escapeHtml(v.id)}" ${v.id === state.selectedRetentionVideoId ? "selected" : ""}>
-            ${escapeHtml(v.title)} (${v.duration || 0}s)
-          </option>
-        `).join("");
-
         const activeVid = videos.find(v => v.id === state.selectedRetentionVideoId) || videos[0];
+
+        retAccWrap.innerHTML = `
+          <button type="button" id="retentionAccordionTrigger" class="accordion-trigger-chip">
+            <span class="truncate text-left">
+              <span class="brand-text font-extrabold mr-1.5">Video:</span>${escapeHtml(activeVid.title)} <span class="text-[#78716C] font-normal">(${activeVid.duration || 0}s)</span>
+            </span>
+            <span class="shrink-0 text-xs font-extrabold brand-text">${state.retentionDropdownOpen ? "▴" : "▾"}</span>
+          </button>
+          ${state.retentionDropdownOpen ? `
+            <div class="rounded-2xl bg-white border border-[#E7E5E4] shadow-lg p-1.5 space-y-1 max-h-52 overflow-y-auto">
+              ${videos.map(v => {
+                const isSel = v.id === activeVid.id;
+                return `
+                  <button type="button" data-ret-vid="${escapeHtml(v.id)}" class="w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors ${isSel ? "brand-soft-bg brand-text font-extrabold" : "text-[#1C1917] hover:bg-[#FAF8F5] font-medium"}">
+                    <span class="truncate">${escapeHtml(v.title)}</span>
+                    <span class="shrink-0 text-[11px] text-[#78716C]">${v.duration || 0}s • ${fmtNum(v.views3s)} 3s</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+        `;
+
+        document.getElementById("retentionAccordionTrigger").addEventListener("click", () => {
+          state.retentionDropdownOpen = !state.retentionDropdownOpen;
+          renderVideoTab(ds);
+        });
+
+        retAccWrap.querySelectorAll("[data-ret-vid]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedRetentionVideoId = btn.dataset.retVid;
+            state.retentionDropdownOpen = false;
+            renderVideoTab(ds);
+          });
+        });
+
         renderRetentionCurve(activeVid);
       }
 
-      // Demographics & Geography Scope Selector
-      const demoSelect = document.getElementById("demoScopeSelect");
-      demoSelect.innerHTML = `
-        <option value="all" ${state.demoScopeVideoId === "all" ? "selected" : ""}>All FB Videos Combined (${videos.length} videos)</option>
-        ${videos.map(v => `<option value="${escapeHtml(v.id)}" ${state.demoScopeVideoId === v.id ? "selected" : ""}>${escapeHtml(v.title)}</option>`).join("")}
-      `;
-      renderDemoAndGeo(videos);
+      // Single-Line Scope Accordion Chip for Demographics & Geography
+      const demoAccWrap = document.getElementById("demoScopeAccordionWrap");
+      if (!videos.length) {
+        demoAccWrap.innerHTML = "";
+        document.getElementById("demoGeoContentGrid").innerHTML = "";
+      } else {
+        const activeScopeLabel = state.demoScopeVideoId === "all"
+          ? `All FB Videos Combined (${videos.length} videos)`
+          : (videos.find(v => v.id === state.demoScopeVideoId)?.title || "Selected Video");
+
+        demoAccWrap.innerHTML = `
+          <button type="button" id="demoScopeAccordionTrigger" class="accordion-trigger-chip">
+            <span class="truncate text-left">
+              <span class="brand-text font-extrabold mr-1.5">Scope:</span>${escapeHtml(activeScopeLabel)}
+            </span>
+            <span class="shrink-0 text-xs font-extrabold brand-text">${state.demoScopeDropdownOpen ? "▴" : "▾"}</span>
+          </button>
+          ${state.demoScopeDropdownOpen ? `
+            <div class="rounded-2xl bg-white border border-[#E7E5E4] shadow-lg p-1.5 space-y-1 max-h-52 overflow-y-auto">
+              <button type="button" data-demo-scope="all" class="w-full text-left px-3 py-2 rounded-xl text-xs cursor-pointer transition-colors ${state.demoScopeVideoId === "all" ? "brand-soft-bg brand-text font-extrabold" : "text-[#1C1917] hover:bg-[#FAF8F5] font-medium"}">
+                All FB Videos Combined (${videos.length} videos)
+              </button>
+              ${videos.map(v => {
+                const isSel = v.id === state.demoScopeVideoId;
+                return `
+                  <button type="button" data-demo-scope="${escapeHtml(v.id)}" class="w-full text-left px-3 py-2 rounded-xl text-xs truncate cursor-pointer transition-colors ${isSel ? "brand-soft-bg brand-text font-extrabold" : "text-[#1C1917] hover:bg-[#FAF8F5] font-medium"}">
+                    ${escapeHtml(v.title)}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+        `;
+
+        document.getElementById("demoScopeAccordionTrigger").addEventListener("click", () => {
+          state.demoScopeDropdownOpen = !state.demoScopeDropdownOpen;
+          renderVideoTab(ds);
+        });
+
+        demoAccWrap.querySelectorAll("[data-demo-scope]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.demoScopeVideoId = btn.dataset.demoScope;
+            state.demoScopeDropdownOpen = false;
+            renderVideoTab(ds);
+          });
+        });
+
+        renderDemoAndGeo(videos);
+      }
     }
 
     function renderRetentionCurve(video) {
@@ -2377,7 +2776,7 @@
       }).join("");
 
       document.getElementById("retentionCurveChartContainer").innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4]">
+        <svg id="retentionCurveSvg" viewBox="0 0 ${W} ${H}" class="w-full h-auto rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4]">
           ${grid}
           <polygon points="${areaPts}" fill="${theme.brand}" fill-opacity="0.14" />
           <polyline fill="none" stroke="${theme.brand}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(" ")}" />
@@ -2404,8 +2803,8 @@
         });
       });
 
-      const demoList = Object.entries(demoMap).map(([label, views]) => ({ label, views })).sort((a, b) => b.views - a.views).slice(0, 5);
-      const countryList = Object.entries(countryMap).map(([name, views]) => ({ name, views })).sort((a, b) => b.views - a.views).slice(0, 5);
+      const demoList = Object.entries(demoMap).map(([label, views]) => ({ label, views })).sort((a, b) => b.views - a.views).slice(0, 6);
+      const countryList = Object.entries(countryMap).map(([name, views]) => ({ name, views })).sort((a, b) => b.views - a.views).slice(0, 6);
       const theme = getLocationTheme(state.activeLocationId);
 
       const renderBars = (rows, keyField) => {
@@ -2446,6 +2845,7 @@
 
       if (!posts.length) {
         container.innerHTML = `<div class="p-6 text-center text-xs text-[#78716C] rounded-2xl bg-[#FAF8F5] border border-[#E7E5E4]">Import Instagram Feed/Reels CSVs to plot the 2×2 Content Action Matrix.</div>`;
+        inspector.classList.add("hidden");
         return;
       }
 
@@ -2489,8 +2889,8 @@
 
         return `
           <g class="matrix-pt cursor-pointer" data-post-id="${escapeHtml(pt.post.id)}">
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16" fill="transparent" />
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isSel ? 9 : 6.5}" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="18" fill="transparent" />
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isSel ? 9.5 : 7}" fill="${fill}" stroke="#FFFFFF" stroke-width="2" />
           </g>
         `;
       }).join("");
@@ -2521,21 +2921,36 @@
         });
       });
 
-      const selectedPt = points.find(pt => pt.post.id === state.selectedMatrixPostId) || points.sort((a, b) => b.reach - a.reach)[0];
+      const selectedPt = state.selectedMatrixPostId
+        ? points.find(pt => pt.post.id === state.selectedMatrixPostId)
+        : null;
+
       if (selectedPt) {
+        inspector.classList.remove("hidden");
         inspector.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-extrabold brand-text">${escapeHtml(selectedPt.post.type || "IG Post")} • ${escapeHtml(selectedPt.post.pillar || "")}</span>
-            <span class="text-[11px] text-[#78716C]">${escapeHtml(selectedPt.post.publishTime || "")}</span>
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold brand-text">${escapeHtml(selectedPt.post.type || "IG Post")} • ${escapeHtml(selectedPt.post.pillar || "")}</span>
+                <span class="text-[11px] text-[#78716C]">${escapeHtml(selectedPt.post.publishTime || "")}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-[#1C1917]">${escapeHtml(selectedPt.post.caption)}</p>
+            </div>
+            <button type="button" id="dismissMatrixInspectorBtn" class="w-8 h-8 rounded-xl bg-white border border-[#E7E5E4] text-xs font-bold text-[#57534E] shrink-0 cursor-pointer" aria-label="Dismiss post inspector">✕</button>
           </div>
-          <p class="text-xs sm:text-sm font-semibold text-[#1C1917]">${escapeHtml(selectedPt.post.caption)}</p>
-          <div class="flex flex-wrap items-center gap-4 text-xs text-[#57534E]">
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[#57534E] pt-1">
             <span>Reach: <strong class="text-[#1C1917]">${fmtNum(selectedPt.reach)}</strong></span>
             <span>Views: <strong class="text-[#1C1917]">${fmtNum(selectedPt.post.views || 0)}</strong></span>
             <span>Interactions: <strong class="text-[#1C1917]">${fmtNum(selectedPt.inter)}</strong></span>
             <span>ERR: <strong class="text-emerald-700">${selectedPt.err.toFixed(2)}%</strong></span>
           </div>
         `;
+        document.getElementById("dismissMatrixInspectorBtn").addEventListener("click", () => {
+          state.selectedMatrixPostId = null;
+          renderMatrixTab(ds);
+        });
+      } else {
+        inspector.classList.add("hidden");
       }
     }
 
@@ -2587,6 +3002,9 @@
         ds.fbVideos.forEach(v => {
           csvLines.push(`Facebook,"FB Video","${v.publishTime}","${(v.title || "").replace(/"/g, '""')}",${v.totalViews || 0},${v.views3s || 0}`);
         });
+        (ds.fbPosts || []).forEach(fp => {
+          csvLines.push(`Facebook,"${(fp.type || "FB Post").replace(/"/g, '""')}","${fp.publishTime}","${(fp.caption || "").replace(/"/g, '""')}",${fp.views || 0},${fp.reach || 0}`);
+        });
       }
       const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
@@ -2596,12 +3014,10 @@
     }
 
     function wireEventListeners() {
-      // Location Switcher Modal
       document.getElementById("openLocationModalBtn").addEventListener("click", openLocationModal);
       document.getElementById("closeLocationModalBtn").addEventListener("click", closeLocationModal);
       document.getElementById("locationModalBackdrop").addEventListener("click", closeLocationModal);
 
-      // Tab Switching (Desktop + Mobile)
       document.querySelectorAll("[data-tab]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.activeTab = btn.dataset.tab;
@@ -2612,7 +3028,6 @@
         });
       });
 
-      // Historical Window Selector
       document.querySelectorAll(".window-chip").forEach(btn => {
         btn.addEventListener("click", () => {
           state.windowDays = btn.dataset.window;
@@ -2620,7 +3035,6 @@
         });
       });
 
-      // Daily Metric Selector
       document.querySelectorAll(".daily-metric-chip").forEach(btn => {
         btn.addEventListener("click", () => {
           state.dailyMetric = btn.dataset.metric;
@@ -2628,7 +3042,6 @@
         });
       });
 
-      // Content Platform Filter Chips
       document.querySelectorAll(".content-filter-chip").forEach(btn => {
         btn.addEventListener("click", () => {
           state.contentFilter = btn.dataset.cfilter;
@@ -2637,13 +3050,16 @@
         });
       });
 
-      // Content Top-3 Expand Toggle
       document.getElementById("toggleContentExpandBtn").addEventListener("click", () => {
         state.contentExpanded = !state.contentExpanded;
         renderContentTab(getActiveDataset());
       });
 
-      // Accordion Cards
+      document.getElementById("toggleWatchTimeExpandBtn").addEventListener("click", () => {
+        state.watchTimeExpanded = !state.watchTimeExpanded;
+        renderVideoTab(getActiveDataset());
+      });
+
       document.querySelectorAll("[data-accordion-toggle]").forEach(btn => {
         btn.addEventListener("click", () => {
           const targetId = btn.dataset.accordionToggle;
@@ -2654,20 +3070,6 @@
         });
       });
 
-      // Video Retention & Demographics Selectors
-      document.getElementById("retentionVideoSelect").addEventListener("change", (e) => {
-        state.selectedRetentionVideoId = e.target.value;
-        const ds = getActiveDataset();
-        const vid = ds.fbVideos.find(v => v.id === state.selectedRetentionVideoId);
-        if (vid) renderRetentionCurve(vid);
-      });
-
-      document.getElementById("demoScopeSelect").addEventListener("change", (e) => {
-        state.demoScopeVideoId = e.target.value;
-        renderDemoAndGeo(getActiveDataset().fbVideos);
-      });
-
-      // Chart & CSV Export Buttons
       document.querySelectorAll(".export-chart-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           exportSvgToPng(btn.dataset.exportChart, btn.dataset.exportName);
@@ -2679,7 +3081,7 @@
         });
       });
 
-      // Import CSV Modal
+      // Import CSV Modal (ArrayBuffer UTF-16LE & UTF-8 Pipeline)
       const importModal = document.getElementById("importModal");
       const targetSelect = document.getElementById("importTargetStoreSelect");
       targetSelect.innerHTML = LOCATION_PROFILES.filter(p => p.id !== "corporate").map(p =>
@@ -2700,21 +3102,44 @@
       document.getElementById("csvFileInput").addEventListener("change", async (e) => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
-        const chosenLoc = targetSelect.value || "waco";
+        const fallbackLoc = targetSelect.value || "waco";
         const logEl = document.getElementById("importStatusLog");
         logEl.classList.remove("hidden");
-        logEl.innerHTML = `<div class="font-bold">Processing ${files.length} file(s) into ${escapeHtml(getLocationProfile(chosenLoc).shortName)}…</div>`;
+        logEl.innerHTML = `<div class="font-bold">Decoding &amp; merging ${files.length} file(s)…</div>`;
 
-        for (const f of files) {
-          const text = await f.text();
-          const res = ingestMetaCsvText(text, chosenLoc, f.name);
+        const decodedFiles = await Promise.all(
+          files.map(async (f) => {
+            const buf = await f.arrayBuffer();
+            return { name: f.name, text: decodeMetaCsvBuffer(buf) };
+          })
+        );
+
+        // Pass 1: Ingest metadata-rich files first to detect store ID from Page Name / Account Username
+        let batchDetectedLoc = null;
+        const deferredDaily = [];
+
+        decodedFiles.forEach(df => {
+          const isDailyOnly = /^(views|viewers|interactions|link clicks|visits|follows)\.csv$/i.test(df.name);
+          if (isDailyOnly) {
+            deferredDaily.push(df);
+          } else {
+            const res = ingestMetaCsvText(df.text, fallbackLoc, df.name);
+            if (res.detectedLoc) batchDetectedLoc = res.detectedLoc;
+            logEl.innerHTML += `<div>• ${escapeHtml(res.message)}</div>`;
+          }
+        });
+
+        // Pass 2: Ingest daily trend CSVs into detected store or chosen fallback store
+        const finalDailyTarget = batchDetectedLoc || fallbackLoc;
+        deferredDaily.forEach(df => {
+          const res = ingestMetaCsvText(df.text, finalDailyTarget, df.name);
           logEl.innerHTML += `<div>• ${escapeHtml(res.message)}</div>`;
-        }
+        });
 
         saveCachedDatasets();
         if (state.activeLocationId !== "corporate") {
-          state.activeLocationId = chosenLoc;
-          localStorage.setItem(STORAGE_KEY_ACTIVE_LOC, chosenLoc);
+          state.activeLocationId = finalDailyTarget;
+          localStorage.setItem(STORAGE_KEY_ACTIVE_LOC, finalDailyTarget);
         }
         renderAll();
         e.target.value = "";
