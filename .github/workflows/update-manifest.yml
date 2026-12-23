@@ -1,34 +1,44 @@
-steps:
-- uses: actions/checkout@v4
-- name: Generate data/manifest.json
-run: |
-node -e '
-const fs = require("fs");
-const path = require("path");
-const manifest = { generatedAt: new Date().toISOString(), locations: {} };
-function walk(dir) {
-if (!fs.existsSync(dir)) return;
-for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-const full = path.join(dir, entry.name);
-if (entry.isDirectory()) walk(full);
-else if (entry.name.endsWith(".csv")) {
-const parts = full.split(path.sep);
-const loc = (parts[1] || "waco").toLowerCase();
-manifest.locations[loc] = manifest.locations[loc] || [];
-manifest.locations[loc].push(full.replace(/\/g, "/"));
-}
-}
-}
-walk("data");
-for (const loc of Object.keys(manifest.locations)) {
-manifest.locations[loc].sort();
-}
-fs.writeFileSync("data/manifest.json", JSON.stringify(manifest, null, 2));
-'
-- name: Commit updated manifest
-run: |
-git config user.name "github-actions[bot]"
-git config user.email "github-actions[bot]@users.noreply.github.com"
-git add data/manifest.json
-git diff --staged --quiet || git commit -m "chore: index new historical CSVs"
-git push
+name: Build CSV Manifest
+on:
+  push:
+    paths:
+      - 'data/**/*.csv'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate data/manifest.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const manifest = { generatedAt: new Date().toISOString(), locations: {} };
+            function walk(dir) {
+              if (!fs.existsSync(dir)) return;
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else if (entry.name.endsWith(".csv")) {
+                  const parts = full.split(path.sep);
+                  const loc = (parts[1] || "waco").toLowerCase();
+                  manifest.locations[loc] = manifest.locations[loc] || [];
+                  manifest.locations[loc].push(full.replace(/\\/g, "/"));
+                }
+              }
+            }
+            walk("data");
+            fs.writeFileSync("data/manifest.json", JSON.stringify(manifest, null, 2));
+          '
+      - name: Commit updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/manifest.json
+          git diff --staged --quiet || git commit -m "chore: index new historical CSVs"
+          git push
