@@ -139,9 +139,9 @@
 <body class="pb-28 md:pb-12">
 
   <!-- =====================================================================
-       STICKY HEADER (LOCATION AVATAR, STORE NAME & DATE RANGE SUBTITLE)
+       STICKY HEADER (PERSISTENT MOUNTED SHELL — NEVER RE-RENDERED ON TABS)
        ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#E5E0D5]">
+  <header id="appHeader" class="sticky top-0 z-30 bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#E5E0D5]">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <!-- Location Switcher Trigger -->
       <button
@@ -151,13 +151,13 @@
         aria-label="Switch Tarpley Music Location"
       >
         <div
-          id="headerAvatarWrap"
+          id="headerLocationIconSlot"
           class="w-11 h-11 rounded-2xl shrink-0 overflow-hidden flex items-center justify-center shadow-sm border border-black/10 relative"
           style="background-color: var(--brand);"
         ></div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 id="headerStoreName" class="text-[15px] sm:text-base font-extrabold tracking-tight text-[#1C1917] truncate">
+            <h1 id="headerLocationName" class="text-[15px] sm:text-base font-extrabold tracking-tight text-[#1C1917] truncate">
               Tarpley Music — Waco
             </h1>
             <svg class="w-4 h-4 text-[#78716C] shrink-0 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -207,7 +207,7 @@
   <!-- =====================================================================
        MAIN CONTENT CONTAINER
        ===================================================================== -->
-  <main class="max-w-5xl mx-auto px-4 pt-4 space-y-4">
+  <main id="appMain" class="max-w-5xl mx-auto px-4 pt-4 space-y-4">
 
     <!-- Top Control Strip: Historical Window Comparison Selector -->
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -700,203 +700,227 @@
         id: "corporate",
         name: "Tarpley Music — All Locations (Corporate)",
         shortName: "All Locations",
+        iconFile: "Corporate.png",
         aliases: ["corporate", "all locations", "tarpley music corporate"],
         fallbackHex: "#0F4C5C",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Corporate.png",
-          "./Location Icons/Corporate_Icon.png",
-          "./Location Icons/Corporate_Icon.jpg",
-          "./icons/Corporate.png",
-          "./icons/Corporate_Icon.png",
-          "./icons/corporate.png"
+          "Location Icons/Corporate.png",
+          "Location Icons/Corporate_Icon.png",
+          "Location Icons/Corporate_Icon.jpg",
+          "icons/Corporate.png",
+          "icons/Corporate_Icon.png",
+          "icons/corporate.png"
         ]
       },
       {
         id: "waco",
         name: "Tarpley Music — Waco",
         shortName: "Waco",
+        iconFile: "Waco.png",
         aliases: ["waco", "tarpley music waco", "tarpley music - waco", "tarpleymusicwaco"],
         fallbackHex: "#0B1942",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Waco.png",
-          "./Location Icons/Waco_Icon.png",
-          "./Location Icons/Waco_Icon.jpg",
-          "./icons/Waco.png",
-          "./icons/Waco_Icon.png",
-          "./icons/waco.png"
+          "Location Icons/Waco.png",
+          "Location Icons/Waco_Icon.png",
+          "Location Icons/Waco_Icon.jpg",
+          "icons/Waco.png",
+          "icons/Waco_Icon.png",
+          "icons/waco.png"
         ]
       },
       {
         id: "abilene",
         name: "Tarpley Music — Abilene",
         shortName: "Abilene",
+        iconFile: "Abilene.png",
         aliases: ["abilene", "tarpley music abilene", "tarpley music - abilene", "tarpleymusicabilene"],
         fallbackHex: "#5B8FB9",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Abilene.png",
-          "./Location Icons/Abilene_Icon.png",
-          "./Location Icons/Abilene_Icon.jpg",
-          "./icons/Abilene.png",
-          "./icons/Abilene_Icon.png",
-          "./icons/abilene.png"
+          "Location Icons/Abilene.png",
+          "Location Icons/Abilene_Icon.png",
+          "Location Icons/Abilene_Icon.jpg",
+          "icons/Abilene.png",
+          "icons/Abilene_Icon.png",
+          "icons/abilene.png"
         ]
       },
       {
         id: "amarillo",
         name: "Tarpley Music — Amarillo",
         shortName: "Amarillo",
+        iconFile: "Amarillo.png",
         aliases: ["amarillo", "tarpley music amarillo", "tarpley music - amarillo", "tarpleymusicamarillo"],
         fallbackHex: "#E5B567",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Amarillo.png",
-          "./Location Icons/Amarillo_Icon.png",
-          "./Location Icons/Amarillo_Icon.jpg",
-          "./icons/Amarillo.png",
-          "./icons/Amarillo_Icon.png",
-          "./icons/amarillo.png"
+          "Location Icons/Amarillo.png",
+          "Location Icons/Amarillo_Icon.png",
+          "Location Icons/Amarillo_Icon.jpg",
+          "icons/Amarillo.png",
+          "icons/Amarillo_Icon.png",
+          "icons/amarillo.png"
         ]
       },
       {
         id: "burleson",
         name: "Tarpley Music — Burleson",
         shortName: "Burleson",
+        iconFile: "Burleson.png",
         aliases: ["burleson", "tarpley music burleson", "tarpley music - burleson", "tarpleymusicburleson"],
         fallbackHex: "#6E3B3E",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Burleson.png",
-          "./Location Icons/Burleson_Icon.png",
-          "./Location Icons/Burleson_Icon.jpg",
-          "./icons/Burleson.png",
-          "./icons/Burleson_Icon.png",
-          "./icons/burleson.png"
+          "Location Icons/Burleson.png",
+          "Location Icons/Burleson_Icon.png",
+          "Location Icons/Burleson_Icon.jpg",
+          "icons/Burleson.png",
+          "icons/Burleson_Icon.png",
+          "icons/burleson.png"
         ]
       },
       {
         id: "clovis",
         name: "Tarpley Music — Clovis",
         shortName: "Clovis",
+        iconFile: "Clovis.png",
         aliases: ["clovis", "tarpley music clovis", "tarpley music - clovis", "tarpleymusicclovis"],
         fallbackHex: "#C96A4E",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Clovis.png",
-          "./Location Icons/Clovis_Icon.png",
-          "./Location Icons/Clovis_Icon.jpg",
-          "./icons/Clovis.png",
-          "./icons/Clovis_Icon.png",
-          "./icons/clovis.png"
+          "Location Icons/Clovis.png",
+          "Location Icons/Clovis_Icon.png",
+          "Location Icons/Clovis_Icon.jpg",
+          "icons/Clovis.png",
+          "icons/Clovis_Icon.png",
+          "icons/clovis.png"
         ]
       },
       {
         id: "frisco",
         name: "Tarpley Music — Frisco",
         shortName: "Frisco",
+        iconFile: "Frisco.png",
         aliases: ["frisco", "tarpley music frisco", "tarpley music - frisco", "tarpleymusicfrisco"],
         fallbackHex: "#C83232",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Frisco.png",
-          "./Location Icons/Frisco_Icon.png",
-          "./Location Icons/Frisco_Icon.jpg",
-          "./icons/Frisco.png",
-          "./icons/Frisco_Icon.png",
-          "./icons/frisco.png"
+          "Location Icons/Frisco.png",
+          "Location Icons/Frisco_Icon.png",
+          "Location Icons/Frisco_Icon.jpg",
+          "icons/Frisco.png",
+          "icons/Frisco_Icon.png",
+          "icons/frisco.png"
         ]
       },
       {
         id: "lubbock",
         name: "Tarpley Music — Lubbock",
         shortName: "Lubbock",
+        iconFile: "Lubbock.png",
         aliases: ["lubbock", "tarpley music lubbock", "tarpley music - lubbock", "tarpleymusiclubbock"],
         fallbackHex: "#56A3D5",
         accentHex: "#0B1942",
         iconCandidates: [
-          "./Location Icons/Lubbock.png",
-          "./Location Icons/Lubbock_Icon.png",
-          "./Location Icons/Lubbock_Icon.jpg",
-          "./icons/Lubbock.png",
-          "./icons/Lubbock_Icon.png",
-          "./icons/lubbock.png"
+          "Location Icons/Lubbock.png",
+          "Location Icons/Lubbock_Icon.png",
+          "Location Icons/Lubbock_Icon.jpg",
+          "icons/Lubbock.png",
+          "icons/Lubbock_Icon.png",
+          "icons/lubbock.png"
         ]
       },
       {
         id: "midland",
         name: "Tarpley Music — Midland",
         shortName: "Midland",
+        iconFile: "Midland.png",
         aliases: ["midland", "tarpley music midland", "tarpley music - midland", "tarpleymusicmidland"],
         fallbackHex: "#2E6F40",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Midland.png",
-          "./Location Icons/Midland_Icon.png",
-          "./Location Icons/Midland_Icon.jpg",
-          "./icons/Midland.png",
-          "./icons/Midland_Icon.png",
-          "./icons/midland.png"
+          "Location Icons/Midland.png",
+          "Location Icons/Midland_Icon.png",
+          "Location Icons/Midland_Icon.jpg",
+          "icons/Midland.png",
+          "icons/Midland_Icon.png",
+          "icons/midland.png"
         ]
       },
       {
         id: "odessa",
         name: "Tarpley Music — Odessa",
         shortName: "Odessa",
+        iconFile: "Odessa.png",
         aliases: ["odessa", "tarpley music odessa", "tarpley music - odessa", "tarpleymusicodessa"],
         fallbackHex: "#7C4D8B",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/Odessa.png",
-          "./Location Icons/Odessa_Icon.png",
-          "./Location Icons/Odessa_Icon.jpg",
-          "./icons/Odessa.png",
-          "./icons/Odessa_Icon.png",
-          "./icons/odessa.png"
+          "Location Icons/Odessa.png",
+          "Location Icons/Odessa_Icon.png",
+          "Location Icons/Odessa_Icon.jpg",
+          "icons/Odessa.png",
+          "icons/Odessa_Icon.png",
+          "icons/odessa.png"
         ]
       },
       {
         id: "san_angelo",
         name: "Tarpley Music — San Angelo",
         shortName: "San Angelo",
+        iconFile: "San Angelo.png",
         aliases: ["san_angelo", "san-angelo", "san angelo", "tarpley music san angelo", "tarpley music - san angelo", "tarpleymusicsanangelo"],
         fallbackHex: "#2B7A78",
         accentHex: "#D97706",
         iconCandidates: [
-          "./Location Icons/San Angelo.png",
-          "./Location Icons/San_Angelo.png",
-          "./Location Icons/San_Angelo_Icon.png",
-          "./Location Icons/San_Angelo_Icon.jpg",
-          "./icons/San Angelo.png",
-          "./icons/San_Angelo.png",
-          "./icons/san_angelo.png"
+          "Location Icons/San Angelo.png",
+          "Location Icons/San_Angelo.png",
+          "Location Icons/San_Angelo_Icon.png",
+          "Location Icons/San_Angelo_Icon.jpg",
+          "icons/San Angelo.png",
+          "icons/San_Angelo.png",
+          "icons/san_angelo.png"
         ]
       }
     ];
 
     const STORAGE_KEY_DATA = "tarpley_gh_pages_datasets_v3";
     const STORAGE_KEY_ACTIVE_LOC = "tarpley_gh_pages_active_loc_v3";
-    const sampledThemeCache = {};
+    const ICON_CACHE_KEY = "tarpley_icon_data_cache_v1";
+    let RESOLVED_ICON_CACHE = {};
+    try {
+      RESOLVED_ICON_CACHE = JSON.parse(localStorage.getItem(ICON_CACHE_KEY) || "{}");
+    } catch (_) {
+      RESOLVED_ICON_CACHE = {};
+    }
+
+    // Hydrate any cached perimeter-sampled brand colors immediately before first paint
+    LOCATION_PROFILES.forEach(loc => {
+      if (RESOLVED_ICON_CACHE[loc.id]?.brandHex) {
+        loc.fallbackHex = RESOLVED_ICON_CACHE[loc.id].brandHex;
+      }
+    });
 
     // =========================================================================
-    // 2. APPLICATION STATE & INGESTION DIAGNOSTICS
+    // 2. APPLICATION STATE & NON-DESTRUCTIVE DATA BUCKETS
     // =========================================================================
     function createEmptyLocationBucket(locId) {
       return {
         locationId: locId,
-        dailyMap: {},       // key: `${locId}_${YYYY-MM-DD}`
-        igPostsMap: {},     // key: `${locId}_${postId}`
-        igStoriesMap: {},   // key: `${locId}_${postId}`
-        fbVideosMap: {},    // key: `${locId}_${videoAssetId}`
-        fbPostsMap: {}      // key: `${locId}_${postId}`
+        dailyMap: {},
+        igPostsMap: {},
+        igStoriesMap: {},
+        fbVideosMap: {},
+        fbPostsMap: {}
       };
     }
 
     const state = {
       activeLocationId: localStorage.getItem(STORAGE_KEY_ACTIVE_LOC) || "waco",
       activeTab: "overview",
-      windowDays: "30", // "30" | "14" | "all"
+      windowDays: "30",
       dailyMetric: "views",
       dailyMetricUserChosen: false,
       selectedDailyDate: null,
@@ -908,12 +932,12 @@
       demoScopeVideoId: "all",
       demoScopeDropdownOpen: false,
       selectedMatrixPostId: null,
-      buckets: {},
       diagnostics: {
         manifestFilesCount: 0,
         loadedFilesCount: 0,
         fileResults: []
-      }
+      },
+      buckets: {}
     };
 
     LOCATION_PROFILES.forEach(p => {
@@ -953,7 +977,7 @@
     }
 
     // =========================================================================
-    // 3. PERIMETER-RING ICON COLOR SAMPLING & WCAG CONTRAST GUARD
+    // 3. PERSISTENT ICON PRELOADER, PERIMETER COLOR SAMPLING & CONTRAST GUARD
     // =========================================================================
     function hexToRgb(hex) {
       const clean = String(hex || "#0B1942").replace("#", "").trim();
@@ -987,27 +1011,20 @@
       return rgbToHex(r * (1 - amount), g * (1 - amount), b * (1 - amount));
     }
 
-    function extractDominantBackgroundHex(imgEl) {
+    function samplePerimeterHex(ctx, width = 64, height = 64) {
       try {
-        const size = 64;
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d", { willReadFrequently: true });
-        ctx.drawImage(imgEl, 0, 0, size, size);
-        const imgData = ctx.getImageData(0, 0, size, size).data;
-
+        const imgData = ctx.getImageData(0, 0, width, height).data;
         const bins = {};
         let topKey = null;
         let topCount = 0;
 
-        for (let y = 2; y < size - 2; y++) {
-          for (let x = 2; x < size - 2; x++) {
-            const inEdgeX = (x >= 2 && x <= 10) || (x >= size - 11 && x <= size - 3);
-            const inEdgeY = (y >= 2 && y <= 10) || (y >= size - 11 && y <= size - 3);
+        for (let y = 2; y < height - 2; y++) {
+          for (let x = 2; x < width - 2; x++) {
+            const inEdgeX = (x >= 2 && x <= 9) || (x >= width - 10 && x <= width - 3);
+            const inEdgeY = (y >= 2 && y <= 9) || (y >= height - 10 && y <= height - 3);
             if (!inEdgeX && !inEdgeY) continue;
 
-            const idx = (y * size + x) * 4;
+            const idx = (y * width + x) * 4;
             const r = imgData[idx];
             const g = imgData[idx + 1];
             const b = imgData[idx + 2];
@@ -1037,7 +1054,7 @@
         if (!topKey || topCount < 6) return null;
         const win = bins[topKey];
         return rgbToHex(win.r / win.count, win.g / win.count, win.b / win.count);
-      } catch (err) {
+      } catch (_) {
         return null;
       }
     }
@@ -1048,7 +1065,7 @@
 
     function getLocationTheme(locId) {
       const profile = getLocationProfile(locId);
-      const brand = sampledThemeCache[locId] || profile.fallbackHex;
+      const brand = RESOLVED_ICON_CACHE[locId]?.brandHex || profile.fallbackHex;
       const lum = getRelativeLuminance(brand);
       const contrast = lum > 0.42 ? "#1E293B" : "#FFFFFF";
       const { r, g, b } = hexToRgb(brand);
@@ -1090,47 +1107,90 @@
       `;
     }
 
-    function renderLocationAvatar(containerEl, locId, sampleTheme = false) {
-      if (!containerEl) return;
+    function renderLocationAvatarMarkup(locId) {
       const profile = getLocationProfile(locId);
       const theme = getLocationTheme(locId);
+      const cachedDataUrl = RESOLVED_ICON_CACHE[locId]?.dataUrl;
+      if (cachedDataUrl) {
+        return `<img src="${cachedDataUrl}" alt="${escapeHtml(profile.shortName)}" class="w-full h-full object-cover block" />`;
+      }
+      return createMonogramSvg(profile, theme.contrast);
+    }
+
+    function renderLocationAvatar(containerEl, locId) {
+      if (!containerEl) return;
+      const theme = getLocationTheme(locId);
       containerEl.style.backgroundColor = theme.brand;
-      containerEl.innerHTML = createMonogramSvg(profile, theme.contrast);
+      containerEl.innerHTML = renderLocationAvatarMarkup(locId);
+    }
 
-      const candidates = profile.iconCandidates || [];
-      if (!candidates.length) return;
+    function updatePersistentHeader() {
+      const profile = getLocationProfile(state.activeLocationId);
+      applyThemeVariables(state.activeLocationId);
+      const nameEl = document.getElementById("headerLocationName");
+      const slotEl = document.getElementById("headerLocationIconSlot");
+      if (nameEl) nameEl.textContent = profile.name;
+      if (slotEl) renderLocationAvatar(slotEl, state.activeLocationId);
+    }
 
-      let idx = 0;
-      const img = document.createElement("img");
-      img.alt = profile.shortName;
-      img.crossOrigin = "anonymous";
-      img.className = "w-full h-full object-cover absolute inset-0";
+    function preloadAndCacheLocationIcon(loc) {
+      if (RESOLVED_ICON_CACHE[loc.id]?.dataUrl) {
+        return Promise.resolve(RESOLVED_ICON_CACHE[loc.id].dataUrl);
+      }
 
-      img.onload = () => {
-        containerEl.innerHTML = "";
-        containerEl.appendChild(img);
-        if (sampleTheme && !sampledThemeCache[locId]) {
-          const sampled = extractDominantBackgroundHex(img);
-          if (sampled) {
-            sampledThemeCache[locId] = sampled;
-            if (state.activeLocationId === locId) {
-              applyThemeVariables(locId);
-              containerEl.style.backgroundColor = sampled;
-            }
+      const candidates = Array.from(new Set([
+        `Location Icons/${encodeURIComponent(loc.iconFile)}`,
+        `Location Icons/${loc.iconFile}`,
+        `icons/${encodeURIComponent(loc.iconFile)}`,
+        `icons/${loc.iconFile}`,
+        ...(loc.iconCandidates || [])
+      ]));
+
+      return new Promise((resolve) => {
+        let idx = 0;
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+
+        const tryNext = () => {
+          if (idx >= candidates.length) {
+            resolve(null);
+            return;
           }
-        }
-      };
+          img.src = candidates[idx++];
+        };
 
-      img.onerror = () => {
-        idx += 1;
-        if (idx < candidates.length) {
-          img.src = candidates[idx];
-        } else {
-          containerEl.innerHTML = createMonogramSvg(profile, theme.contrast);
-        }
-      };
+        img.onload = () => {
+          try {
+            const size = 64;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, size, size);
 
-      img.src = candidates[0];
+            const sampledHex = samplePerimeterHex(ctx, size, size) || loc.fallbackHex;
+            const dataUrl = canvas.toDataURL("image/png");
+
+            loc.fallbackHex = sampledHex;
+            RESOLVED_ICON_CACHE[loc.id] = { dataUrl, brandHex: sampledHex };
+            try {
+              localStorage.setItem(ICON_CACHE_KEY, JSON.stringify(RESOLVED_ICON_CACHE));
+            } catch (_) {}
+
+            resolve(dataUrl);
+          } catch (_) {
+            resolve(null);
+          }
+        };
+
+        img.onerror = tryNext;
+        tryNext();
+      });
+    }
+
+    async function preloadAllStoreIcons() {
+      await Promise.all(LOCATION_PROFILES.map(preloadAndCacheLocationIcon));
+      updatePersistentHeader();
     }
 
     // =========================================================================
@@ -1396,8 +1456,11 @@
         const demoCols = [];
         const countryCols = [];
         headers.forEach((h, i) => {
-          if (/^(Men|Women|Unknown)\s+\d+/i.test(h)) {
-            demoCols.push({ label: h, idx: i });
+          if (/^(Men|Women|Unknown)\s+\d+/i.test(h) || h.toLowerCase().includes("top audience")) {
+            demoCols.push({ label: h.replace(/^3-second video views by top audience\s*\(([^)]+)\)/i, "$1"), idx: i });
+          } else if (h.toLowerCase().includes("by country")) {
+            const match = h.match(/\(([^()]+)(?:\s*\([A-Z]{2}\))?\)/);
+            countryCols.push({ name: match ? match[1].trim() : h, idx: i });
           } else if (i > secShrIdx && secShrIdx >= 0 && !h.toLowerCase().includes("interval") && !h.toLowerCase().includes("seconds") && !h.toLowerCase().includes("views") && h.length > 2) {
             countryCols.push({ name: h, idx: i });
           }
@@ -1474,7 +1537,7 @@
         const repliesIdx = colIdx("replies");
         const navIdx = colIdx("navigation");
         const profVisitsIdx = colIdx("profile visits");
-        const linkClicksIdx = colIdx("link clicks");
+        const linkClicksIdx = colIdx("link clicks") >= 0 ? colIdx("link clicks") : colIdx("total clicks");
 
         const isIgPlatform = acctUserIdx >= 0 || savesIdx >= 0 || navIdx >= 0 ||
           dataRows.some(r => String(r[typeIdx] || "").toLowerCase().startsWith("ig "));
@@ -1565,10 +1628,10 @@
       const uniqueEngIdx = colIdx("unique user engagements");
       const dateIdx = colIdx("date");
       if (dateIdx >= 0 && uniqueEngIdx >= 0) {
-        const hidePostIdx = colIdx("hide post");
-        const hideAllIdx = colIdx("hide all posts");
-        const unlikeIdx = colIdx("unlike page");
-        const spamIdx = colIdx("report as spam");
+        const hidePostIdx = colIdx("hide post") >= 0 ? colIdx("hide post") : colIdx("overall negative feedback: hide");
+        const hideAllIdx = colIdx("hide all posts") >= 0 ? colIdx("hide all posts") : colIdx("overall negative feedback: hide all");
+        const unlikeIdx = colIdx("unlike page") >= 0 ? colIdx("unlike page") : colIdx("overall negative feedback: unlike page");
+        const spamIdx = colIdx("report as spam") >= 0 ? colIdx("report as spam") : colIdx("overall negative feedback: report as spam");
 
         let count = 0;
         dataRows.forEach(r => {
@@ -1957,10 +2020,9 @@
           >
             <div class="flex items-center gap-3 min-w-0">
               <div
-                id="modalAvatar-${profile.id}"
                 class="w-10 h-10 rounded-xl shrink-0 overflow-hidden flex items-center justify-center relative border border-black/10"
                 style="background-color: ${theme.brand};"
-              ></div>
+              >${renderLocationAvatarMarkup(profile.id)}</div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="text-sm font-extrabold text-[#1C1917] truncate">${escapeHtml(profile.shortName)}</span>
@@ -1981,11 +2043,6 @@
           </button>
         `;
       }).join("");
-
-      LOCATION_PROFILES.forEach(profile => {
-        const av = document.getElementById(`modalAvatar-${profile.id}`);
-        renderLocationAvatar(av, profile.id, true);
-      });
 
       listEl.querySelectorAll(".loc-option-card").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2008,7 +2065,7 @@
       renderLocationModalList();
 
       try {
-        applyThemeVariables(locId);
+        updatePersistentHeader();
         renderAll();
       } catch (err) {
         console.error("Location render error:", err);
@@ -2072,9 +2129,6 @@
       const profile = getLocationProfile(state.activeLocationId);
       applyThemeVariables(state.activeLocationId);
 
-      document.getElementById("headerStoreName").textContent = profile.name;
-      renderLocationAvatar(document.getElementById("headerAvatarWrap"), state.activeLocationId, true);
-
       document.querySelectorAll(".window-chip").forEach(btn => {
         const active = btn.dataset.window === state.windowDays;
         btn.className = `window-chip px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${active ? "chip-active" : "chip-idle"}`;
@@ -2120,7 +2174,7 @@
 
       if (!hasAnyData) {
         emptyBanner.classList.remove("hidden");
-        renderLocationAvatar(document.getElementById("emptyStateAvatar"), state.activeLocationId, false);
+        renderLocationAvatar(document.getElementById("emptyStateAvatar"), state.activeLocationId);
         document.getElementById("emptyStateTitle").textContent = `No CSV Data Loaded for ${profile.shortName} Yet`;
       } else {
         emptyBanner.classList.add("hidden");
@@ -2199,7 +2253,8 @@
           const fbViews = dArr.reduce((s, d) => s + (d.views || 0), 0);
           const igR = igArr.reduce((s, x) => s + (x.reach || 0), 0);
           const interactions = dArr.reduce((s, d) => s + (d.interactions || 0), 0);
-          return { profile: p, fbViews, igReach: igR, interactions, hasData: dArr.length > 0 || igArr.length > 0 };
+          const theme = getLocationTheme(p.id);
+          return { profile: p, theme, fbViews, igReach: igR, interactions, hasData: dArr.length > 0 || igArr.length > 0 };
         }).sort((a, b) => (b.fbViews + b.igReach) - (a.fbViews + a.igReach));
 
         const activeCount = storeRows.filter(r => r.hasData).length;
@@ -2209,7 +2264,7 @@
           <div class="py-2.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="font-mono-num w-5 text-xs font-extrabold text-[#78716C]">#${idx + 1}</span>
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${row.profile.fallbackHex};"></span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${row.theme.brand};"></span>
               <span class="text-xs sm:text-sm font-bold text-[#1C1917] truncate">${escapeHtml(row.profile.shortName)}</span>
             </div>
             <div class="flex items-center gap-4 text-xs shrink-0">
@@ -3288,6 +3343,7 @@
         if (state.activeLocationId !== "corporate") {
           state.activeLocationId = finalDailyTarget;
           localStorage.setItem(STORAGE_KEY_ACTIVE_LOC, finalDailyTarget);
+          updatePersistentHeader();
         }
         renderAll();
         e.target.value = "";
@@ -3309,7 +3365,9 @@
     window.addEventListener("DOMContentLoaded", async () => {
       loadCachedDatasets();
       wireEventListeners();
+      updatePersistentHeader();
       renderAll();
+      preloadAllStoreIcons();
       await loadGitHubManifestAndCsvs();
     });
   </script>
